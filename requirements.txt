@@ -1,0 +1,8 @@
+Django>=5.2.8,<5.3
+Pillow>=10.4.0
+python-dotenv>=1.0.1
+dj-database-url>=2.3.0,<3.0
+gunicorn>=23.0.0,<24.0
+whitenoise>=6.9.0,<7.0
+psycopg[binary]>=3.2.3,<4.0
+django-storages[s3]>=1.14.6,<2.0

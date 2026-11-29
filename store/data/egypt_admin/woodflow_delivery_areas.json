@@ -1,0 +1,1984 @@
+{
+  "source_pdf": "601995560-قائمة-مراكز-مصر.pdf",
+  "reference_center_count": 185,
+  "curated_delivery_area_count": 230,
+  "governorates": [
+    {
+      "code": "EG01",
+      "name_ar": "القاهرة",
+      "name_en": "Cairo"
+    },
+    {
+      "code": "EG02",
+      "name_ar": "الإسكندرية",
+      "name_en": "Alexandria"
+    },
+    {
+      "code": "EG03",
+      "name_ar": "بورسعيد",
+      "name_en": "Port Said"
+    },
+    {
+      "code": "EG04",
+      "name_ar": "السويس",
+      "name_en": "Suez"
+    },
+    {
+      "code": "EG11",
+      "name_ar": "دمياط",
+      "name_en": "Damietta"
+    },
+    {
+      "code": "EG12",
+      "name_ar": "الدقهلية",
+      "name_en": "Dakahlia"
+    },
+    {
+      "code": "EG13",
+      "name_ar": "الشرقية",
+      "name_en": "Sharkia"
+    },
+    {
+      "code": "EG14",
+      "name_ar": "القليوبية",
+      "name_en": "Kalyoubia"
+    },
+    {
+      "code": "EG15",
+      "name_ar": "كفر الشيخ",
+      "name_en": "Kafr El-Shikh"
+    },
+    {
+      "code": "EG16",
+      "name_ar": "الغربية",
+      "name_en": "Gharbia"
+    },
+    {
+      "code": "EG17",
+      "name_ar": "المنوفية",
+      "name_en": "Menoufia"
+    },
+    {
+      "code": "EG18",
+      "name_ar": "البحيرة",
+      "name_en": "Behera"
+    },
+    {
+      "code": "EG19",
+      "name_ar": "الإسماعيلية",
+      "name_en": "Ismailia"
+    },
+    {
+      "code": "EG21",
+      "name_ar": "الجيزة",
+      "name_en": "Giza"
+    },
+    {
+      "code": "EG22",
+      "name_ar": "بني سويف",
+      "name_en": "Beni Suef"
+    },
+    {
+      "code": "EG23",
+      "name_ar": "الفيوم",
+      "name_en": "Fayoum"
+    },
+    {
+      "code": "EG24",
+      "name_ar": "المنيا",
+      "name_en": "Menia"
+    },
+    {
+      "code": "EG25",
+      "name_ar": "أسيوط",
+      "name_en": "Assiut"
+    },
+    {
+      "code": "EG26",
+      "name_ar": "سوهاج",
+      "name_en": "Suhag"
+    },
+    {
+      "code": "EG27",
+      "name_ar": "قنا",
+      "name_en": "Qena"
+    },
+    {
+      "code": "EG28",
+      "name_ar": "أسوان",
+      "name_en": "Aswan"
+    },
+    {
+      "code": "EG29",
+      "name_ar": "الأقصر",
+      "name_en": "Luxor"
+    },
+    {
+      "code": "EG31",
+      "name_ar": "البحر الأحمر",
+      "name_en": "Red Sea"
+    },
+    {
+      "code": "EG32",
+      "name_ar": "الوادي الجديد",
+      "name_en": "New Valley"
+    },
+    {
+      "code": "EG33",
+      "name_ar": "مطروح",
+      "name_en": "Matrouh"
+    },
+    {
+      "code": "EG34",
+      "name_ar": "شمال سيناء",
+      "name_en": "North Sinai"
+    },
+    {
+      "code": "EG35",
+      "name_ar": "جنوب سيناء",
+      "name_en": "South Sinai"
+    }
+  ],
+  "areas": [
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "مدينة نصر",
+      "name_en": "Nasr City",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "مصر الجديدة",
+      "name_en": "Heliopolis",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "المعادي",
+      "name_en": "Maadi",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "التجمع الخامس",
+      "name_en": "Fifth Settlement",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "القاهرة الجديدة",
+      "name_en": "New Cairo",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "الشروق",
+      "name_en": "El Shorouk",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "الزمالك",
+      "name_en": "Zamalek",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG01",
+      "governorate_ar": "القاهرة",
+      "governorate_en": "Cairo",
+      "name_ar": "وسط البلد",
+      "name_en": "Downtown Cairo",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "برج العرب",
+      "name_en": "Borg El Arab",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "سموحة",
+      "name_en": "Smouha",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "سيدي جابر",
+      "name_en": "Sidi Gaber",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "ميامي",
+      "name_en": "Miami",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "العصافرة",
+      "name_en": "Asafra",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "المنتزه",
+      "name_en": "Montaza",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "المندرة",
+      "name_en": "Mandara",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "أبو قير",
+      "name_en": "Abu Qir",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "العجمي",
+      "name_en": "Agami",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "محرم بك",
+      "name_en": "Moharam Bek",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG02",
+      "governorate_ar": "الإسكندرية",
+      "governorate_en": "Alexandria",
+      "name_ar": "كرموز",
+      "name_en": "Karmouz",
+      "sort_order": 11
+    },
+    {
+      "governorate_code": "EG03",
+      "governorate_ar": "بورسعيد",
+      "governorate_en": "Port Said",
+      "name_ar": "حي الشرق",
+      "name_en": "El Sharq",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG03",
+      "governorate_ar": "بورسعيد",
+      "governorate_en": "Port Said",
+      "name_ar": "حي العرب",
+      "name_en": "El Arab",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG03",
+      "governorate_ar": "بورسعيد",
+      "governorate_en": "Port Said",
+      "name_ar": "حي المناخ",
+      "name_en": "El Manakh",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG03",
+      "governorate_ar": "بورسعيد",
+      "governorate_en": "Port Said",
+      "name_ar": "حي الضواحي",
+      "name_en": "El Dawahy",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG03",
+      "governorate_ar": "بورسعيد",
+      "governorate_en": "Port Said",
+      "name_ar": "حي الزهور",
+      "name_en": "El Zohour",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG04",
+      "governorate_ar": "السويس",
+      "governorate_en": "Suez",
+      "name_ar": "السويس",
+      "name_en": "Suez",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG04",
+      "governorate_ar": "السويس",
+      "governorate_en": "Suez",
+      "name_ar": "الأربعين",
+      "name_en": "El Arbaeen",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG04",
+      "governorate_ar": "السويس",
+      "governorate_en": "Suez",
+      "name_ar": "عتاقة",
+      "name_en": "Ataqa",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG04",
+      "governorate_ar": "السويس",
+      "governorate_en": "Suez",
+      "name_ar": "فيصل",
+      "name_en": "Faisal",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG11",
+      "governorate_ar": "دمياط",
+      "governorate_en": "Damietta",
+      "name_ar": "دمياط",
+      "name_en": "Damietta",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG11",
+      "governorate_ar": "دمياط",
+      "governorate_en": "Damietta",
+      "name_ar": "فارسكور",
+      "name_en": "Faraskur",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG11",
+      "governorate_ar": "دمياط",
+      "governorate_en": "Damietta",
+      "name_ar": "كفر سعد",
+      "name_en": "Kafr Saad",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG11",
+      "governorate_ar": "دمياط",
+      "governorate_en": "Damietta",
+      "name_ar": "الزرقا",
+      "name_en": "El Zarqa",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG11",
+      "governorate_ar": "دمياط",
+      "governorate_en": "Damietta",
+      "name_ar": "كفر البطيخ",
+      "name_en": "Kafr El Bateekh",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "المنصورة",
+      "name_en": "Mansoura",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "طلخا",
+      "name_en": "Talkha",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "ميت غمر",
+      "name_en": "Mit Ghamr",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "دكرنس",
+      "name_en": "Dekernes",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "أجا",
+      "name_en": "Aga",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "منية النصر",
+      "name_en": "Minyet El Nasr",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "السنبلاوين",
+      "name_en": "El Sinbillawain",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "بني عبيد",
+      "name_en": "Bani Ebeid",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "المنزلة",
+      "name_en": "El Manzala",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "تمي الأمديد",
+      "name_en": "Tami El Amdid",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "الجمالية",
+      "name_en": "El Gamaliya",
+      "sort_order": 11
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "شربين",
+      "name_en": "Sherbin",
+      "sort_order": 12
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "المطرية",
+      "name_en": "El Matareya",
+      "sort_order": 13
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "بلقاس",
+      "name_en": "Belqas",
+      "sort_order": 14
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "ميت سلسيل",
+      "name_en": "Mit Salsil",
+      "sort_order": 15
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "محلة دمنة",
+      "name_en": "Mahallet Demna",
+      "sort_order": 16
+    },
+    {
+      "governorate_code": "EG12",
+      "governorate_ar": "الدقهلية",
+      "governorate_en": "Dakahlia",
+      "name_ar": "نبروه",
+      "name_en": "Nabrouh",
+      "sort_order": 17
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "الزقازيق",
+      "name_en": "Zagazig",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "منيا القمح",
+      "name_en": "Minya El Qamh",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "بلبيس",
+      "name_en": "Belbeis",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "مشتول السوق",
+      "name_en": "Mashtoul El Souk",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "أبو حماد",
+      "name_en": "Abu Hammad",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "ههيا",
+      "name_en": "Hehia",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "أبو كبير",
+      "name_en": "Abu Kebir",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "فاقوس",
+      "name_en": "Faqous",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "الإبراهيمية",
+      "name_en": "El Ibrahimia",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "ديرب نجم",
+      "name_en": "Diarb Negm",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "كفر صقر",
+      "name_en": "Kafr Saqr",
+      "sort_order": 11
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "أولاد صقر",
+      "name_en": "Awlad Saqr",
+      "sort_order": 12
+    },
+    {
+      "governorate_code": "EG13",
+      "governorate_ar": "الشرقية",
+      "governorate_en": "Sharkia",
+      "name_ar": "الحسينية",
+      "name_en": "El Husseiniya",
+      "sort_order": 13
+    },
+    {
+      "governorate_code": "EG14",
+      "governorate_ar": "القليوبية",
+      "governorate_en": "Kalyoubia",
+      "name_ar": "بنها",
+      "name_en": "Banha",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG14",
+      "governorate_ar": "القليوبية",
+      "governorate_en": "Kalyoubia",
+      "name_ar": "قليوب",
+      "name_en": "Qalyub",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG14",
+      "governorate_ar": "القليوبية",
+      "governorate_en": "Kalyoubia",
+      "name_ar": "القناطر الخيرية",
+      "name_en": "Al Qanater Al Khayreya",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG14",
+      "governorate_ar": "القليوبية",
+      "governorate_en": "Kalyoubia",
+      "name_ar": "الخانكة",
+      "name_en": "Al Khanka",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG14",
+      "governorate_ar": "القليوبية",
+      "governorate_en": "Kalyoubia",
+      "name_ar": "كفر شكر",
+      "name_en": "Kafr Shukr",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG14",
+      "governorate_ar": "القليوبية",
+      "governorate_en": "Kalyoubia",
+      "name_ar": "طوخ",
+      "name_en": "Tukh",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG14",
+      "governorate_ar": "القليوبية",
+      "governorate_en": "Kalyoubia",
+      "name_ar": "شبين القناطر",
+      "name_en": "Shibin Al Qanater",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "كفر الشيخ",
+      "name_en": "Kafr El Sheikh",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "دسوق",
+      "name_en": "Desouk",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "فوه",
+      "name_en": "Fouh",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "مطوبس",
+      "name_en": "Metoubes",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "البرلس",
+      "name_en": "El Borollos",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "الحامول",
+      "name_en": "El Hamoul",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "بيلا",
+      "name_en": "Biala",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "الرياض",
+      "name_en": "El Reyad",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "سيدي سالم",
+      "name_en": "Sidi Salem",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG15",
+      "governorate_ar": "كفر الشيخ",
+      "governorate_en": "Kafr El-Shikh",
+      "name_ar": "قلين",
+      "name_en": "Qallin",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "طنطا",
+      "name_en": "Tanta",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "المحلة الكبرى",
+      "name_en": "El Mahalla El Kubra",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "كفر الزيات",
+      "name_en": "Kafr El Zayat",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "زفتى",
+      "name_en": "Zefta",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "السنطة",
+      "name_en": "El Santa",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "قطور",
+      "name_en": "Qutour",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "بسيون",
+      "name_en": "Basyoun",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG16",
+      "governorate_ar": "الغربية",
+      "governorate_en": "Gharbia",
+      "name_ar": "سمنود",
+      "name_en": "Samannoud",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "شبين الكوم",
+      "name_en": "Shebin El Kom",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "السادات",
+      "name_en": "Sadat City",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "منوف",
+      "name_en": "Menouf",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "أشمون",
+      "name_en": "Ashmoun",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "الباجور",
+      "name_en": "El Bagour",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "قويسنا",
+      "name_en": "Quesna",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "بركة السبع",
+      "name_en": "Berket El Sab",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "تلا",
+      "name_en": "Tala",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG17",
+      "governorate_ar": "المنوفية",
+      "governorate_en": "Menoufia",
+      "name_ar": "الشهداء",
+      "name_en": "El Shohada",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "دمنهور",
+      "name_en": "Damanhur",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "كفر الدوار",
+      "name_en": "Kafr El Dawwar",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "رشيد",
+      "name_en": "Rashid",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "إدكو",
+      "name_en": "Edku",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "أبو المطامير",
+      "name_en": "Abu El Matamir",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "أبو حمص",
+      "name_en": "Abu Hummus",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "الدلنجات",
+      "name_en": "El Delengat",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "المحمودية",
+      "name_en": "El Mahmoudia",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "الرحمانية",
+      "name_en": "El Rahmaniya",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "إيتاي البارود",
+      "name_en": "Itay El Barud",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "حوش عيسى",
+      "name_en": "Hosh Eissa",
+      "sort_order": 11
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "شبراخيت",
+      "name_en": "Shubrakhit",
+      "sort_order": 12
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "كوم حمادة",
+      "name_en": "Kom Hamada",
+      "sort_order": 13
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "بدر",
+      "name_en": "Badr",
+      "sort_order": 14
+    },
+    {
+      "governorate_code": "EG18",
+      "governorate_ar": "البحيرة",
+      "governorate_en": "Behera",
+      "name_ar": "وادي النطرون",
+      "name_en": "Wadi El Natrun",
+      "sort_order": 15
+    },
+    {
+      "governorate_code": "EG19",
+      "governorate_ar": "الإسماعيلية",
+      "governorate_en": "Ismailia",
+      "name_ar": "الإسماعيلية",
+      "name_en": "Ismailia",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG19",
+      "governorate_ar": "الإسماعيلية",
+      "governorate_en": "Ismailia",
+      "name_ar": "فايد",
+      "name_en": "Fayed",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG19",
+      "governorate_ar": "الإسماعيلية",
+      "governorate_en": "Ismailia",
+      "name_ar": "القنطرة شرق",
+      "name_en": "El Qantara Sharq",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG19",
+      "governorate_ar": "الإسماعيلية",
+      "governorate_en": "Ismailia",
+      "name_ar": "القنطرة غرب",
+      "name_en": "El Qantara Gharb",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG19",
+      "governorate_ar": "الإسماعيلية",
+      "governorate_en": "Ismailia",
+      "name_ar": "التل الكبير",
+      "name_en": "El Tal El Kebir",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG19",
+      "governorate_ar": "الإسماعيلية",
+      "governorate_en": "Ismailia",
+      "name_ar": "أبو صوير",
+      "name_en": "Abu Suwir",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG19",
+      "governorate_ar": "الإسماعيلية",
+      "governorate_en": "Ismailia",
+      "name_ar": "القصاصين الجديدة",
+      "name_en": "El Qassaseen El Gedida",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "البدرشين",
+      "name_en": "Al Badrashein",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "الصف",
+      "name_en": "Al Saff",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "أطفيح",
+      "name_en": "Atfih",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "العياط",
+      "name_en": "Al Ayyat",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "الواحات البحرية",
+      "name_en": "Bahariya Oasis",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "منشأة القناطر",
+      "name_en": "Manshaat Al Qanater",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "أوسيم",
+      "name_en": "Oseem",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "كرداسة",
+      "name_en": "Kerdasa",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "أبو النمرس",
+      "name_en": "Abu El Nomros",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "مدينة 6 أكتوبر",
+      "name_en": "6th of October City",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "الشيخ زايد",
+      "name_en": "Sheikh Zayed",
+      "sort_order": 11
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "الهرم",
+      "name_en": "El Haram",
+      "sort_order": 12
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "فيصل",
+      "name_en": "Faisal",
+      "sort_order": 13
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "الدقي",
+      "name_en": "Dokki",
+      "sort_order": 14
+    },
+    {
+      "governorate_code": "EG21",
+      "governorate_ar": "الجيزة",
+      "governorate_en": "Giza",
+      "name_ar": "العجوزة",
+      "name_en": "Agouza",
+      "sort_order": 15
+    },
+    {
+      "governorate_code": "EG22",
+      "governorate_ar": "بني سويف",
+      "governorate_en": "Beni Suef",
+      "name_ar": "بني سويف",
+      "name_en": "Beni Suef",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG22",
+      "governorate_ar": "بني سويف",
+      "governorate_en": "Beni Suef",
+      "name_ar": "الواسطى",
+      "name_en": "El Wasta",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG22",
+      "governorate_ar": "بني سويف",
+      "governorate_en": "Beni Suef",
+      "name_ar": "ناصر",
+      "name_en": "Nasser",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG22",
+      "governorate_ar": "بني سويف",
+      "governorate_en": "Beni Suef",
+      "name_ar": "إهناسيا",
+      "name_en": "Ehnasia",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG22",
+      "governorate_ar": "بني سويف",
+      "governorate_en": "Beni Suef",
+      "name_ar": "ببا",
+      "name_en": "Biba",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG22",
+      "governorate_ar": "بني سويف",
+      "governorate_en": "Beni Suef",
+      "name_ar": "سمسطا",
+      "name_en": "Sumusta",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG22",
+      "governorate_ar": "بني سويف",
+      "governorate_en": "Beni Suef",
+      "name_ar": "الفشن",
+      "name_en": "El Fashn",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG23",
+      "governorate_ar": "الفيوم",
+      "governorate_en": "Fayoum",
+      "name_ar": "الفيوم",
+      "name_en": "Fayoum",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG23",
+      "governorate_ar": "الفيوم",
+      "governorate_en": "Fayoum",
+      "name_ar": "طامية",
+      "name_en": "Tamia",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG23",
+      "governorate_ar": "الفيوم",
+      "governorate_en": "Fayoum",
+      "name_ar": "سنورس",
+      "name_en": "Sannuris",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG23",
+      "governorate_ar": "الفيوم",
+      "governorate_en": "Fayoum",
+      "name_ar": "إطسا",
+      "name_en": "Etsa",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG23",
+      "governorate_ar": "الفيوم",
+      "governorate_en": "Fayoum",
+      "name_ar": "إبشواي",
+      "name_en": "Ibshawai",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG23",
+      "governorate_ar": "الفيوم",
+      "governorate_en": "Fayoum",
+      "name_ar": "يوسف الصديق",
+      "name_en": "Youssef El Seddik",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "المنيا",
+      "name_en": "Minya",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "العدوة",
+      "name_en": "El Adwa",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "مغاغة",
+      "name_en": "Maghagha",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "بني مزار",
+      "name_en": "Beni Mazar",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "مطاي",
+      "name_en": "Matay",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "سمالوط",
+      "name_en": "Samalout",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "أبو قرقاص",
+      "name_en": "Abu Qurqas",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "ملوي",
+      "name_en": "Mallawi",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG24",
+      "governorate_ar": "المنيا",
+      "governorate_en": "Menia",
+      "name_ar": "دير مواس",
+      "name_en": "Deir Mawas",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "أسيوط",
+      "name_en": "Assiut",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "ديروط",
+      "name_en": "Dairut",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "منفلوط",
+      "name_en": "Manfalut",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "القوصية",
+      "name_en": "El Qusiya",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "أبنوب",
+      "name_en": "Abnub",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "أبو تيج",
+      "name_en": "Abu Tig",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "الغنايم",
+      "name_en": "El Ghanayem",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "ساحل سليم",
+      "name_en": "Sahel Selim",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "البداري",
+      "name_en": "El Badari",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "صدفا",
+      "name_en": "Sidfa",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG25",
+      "governorate_ar": "أسيوط",
+      "governorate_en": "Assiut",
+      "name_ar": "الفتح",
+      "name_en": "El Fath",
+      "sort_order": 11
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "سوهاج",
+      "name_en": "Sohag",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "أخميم",
+      "name_en": "Akhmim",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "البلينا",
+      "name_en": "El Balyana",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "المراغة",
+      "name_en": "El Maragha",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "المنشأة",
+      "name_en": "El Monshaa",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "دار السلام",
+      "name_en": "Dar El Salam",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "جرجا",
+      "name_en": "Girga",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "جهينة",
+      "name_en": "Juhayna",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "ساقلته",
+      "name_en": "Saqaltah",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "طما",
+      "name_en": "Tama",
+      "sort_order": 10
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "طهطا",
+      "name_en": "Tahta",
+      "sort_order": 11
+    },
+    {
+      "governorate_code": "EG26",
+      "governorate_ar": "سوهاج",
+      "governorate_en": "Suhag",
+      "name_ar": "العسيرات",
+      "name_en": "El Osayrat",
+      "sort_order": 12
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "قنا",
+      "name_en": "Qena",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "أبو تشت",
+      "name_en": "Abu Tesht",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "نجع حمادي",
+      "name_en": "Nag Hammadi",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "دشنا",
+      "name_en": "Deshna",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "الوقف",
+      "name_en": "El Waqf",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "قفط",
+      "name_en": "Qift",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "نقادة",
+      "name_en": "Naqada",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "قوص",
+      "name_en": "Qus",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG27",
+      "governorate_ar": "قنا",
+      "governorate_en": "Qena",
+      "name_ar": "فرشوط",
+      "name_en": "Farshout",
+      "sort_order": 9
+    },
+    {
+      "governorate_code": "EG28",
+      "governorate_ar": "أسوان",
+      "governorate_en": "Aswan",
+      "name_ar": "أسوان",
+      "name_en": "Aswan",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG28",
+      "governorate_ar": "أسوان",
+      "governorate_en": "Aswan",
+      "name_ar": "دراو",
+      "name_en": "Daraw",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG28",
+      "governorate_ar": "أسوان",
+      "governorate_en": "Aswan",
+      "name_ar": "كوم أمبو",
+      "name_en": "Kom Ombo",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG28",
+      "governorate_ar": "أسوان",
+      "governorate_en": "Aswan",
+      "name_ar": "نصر النوبة",
+      "name_en": "Nasr El Nuba",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG28",
+      "governorate_ar": "أسوان",
+      "governorate_en": "Aswan",
+      "name_ar": "إدفو",
+      "name_en": "Edfu",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG29",
+      "governorate_ar": "الأقصر",
+      "governorate_en": "Luxor",
+      "name_ar": "الزينية",
+      "name_en": "Ezbet El Zeniya",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG29",
+      "governorate_ar": "الأقصر",
+      "governorate_en": "Luxor",
+      "name_ar": "البياضية",
+      "name_en": "El Bayadieya",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG29",
+      "governorate_ar": "الأقصر",
+      "governorate_en": "Luxor",
+      "name_ar": "القرنة",
+      "name_en": "El Qurna",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG29",
+      "governorate_ar": "الأقصر",
+      "governorate_en": "Luxor",
+      "name_ar": "أرمنت",
+      "name_en": "Armant",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG29",
+      "governorate_ar": "الأقصر",
+      "governorate_en": "Luxor",
+      "name_ar": "الطود",
+      "name_en": "El Tod",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG29",
+      "governorate_ar": "الأقصر",
+      "governorate_en": "Luxor",
+      "name_ar": "إسنا",
+      "name_en": "Esna",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG31",
+      "governorate_ar": "البحر الأحمر",
+      "governorate_en": "Red Sea",
+      "name_ar": "الغردقة",
+      "name_en": "Hurghada",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG31",
+      "governorate_ar": "البحر الأحمر",
+      "governorate_en": "Red Sea",
+      "name_ar": "رأس غارب",
+      "name_en": "Ras Gharib",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG31",
+      "governorate_ar": "البحر الأحمر",
+      "governorate_en": "Red Sea",
+      "name_ar": "سفاجا",
+      "name_en": "Safaga",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG31",
+      "governorate_ar": "البحر الأحمر",
+      "governorate_en": "Red Sea",
+      "name_ar": "القصير",
+      "name_en": "El Quseir",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG31",
+      "governorate_ar": "البحر الأحمر",
+      "governorate_en": "Red Sea",
+      "name_ar": "مرسى علم",
+      "name_en": "Marsa Alam",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG31",
+      "governorate_ar": "البحر الأحمر",
+      "governorate_en": "Red Sea",
+      "name_ar": "الشلاتين",
+      "name_en": "Shalateen",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG32",
+      "governorate_ar": "الوادي الجديد",
+      "governorate_en": "New Valley",
+      "name_ar": "الخارجة",
+      "name_en": "El Kharga",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG32",
+      "governorate_ar": "الوادي الجديد",
+      "governorate_en": "New Valley",
+      "name_ar": "باريس",
+      "name_en": "Paris",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG32",
+      "governorate_ar": "الوادي الجديد",
+      "governorate_en": "New Valley",
+      "name_ar": "الداخلة",
+      "name_en": "El Dakhla",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG32",
+      "governorate_ar": "الوادي الجديد",
+      "governorate_en": "New Valley",
+      "name_ar": "الفرافرة",
+      "name_en": "El Farafra",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG32",
+      "governorate_ar": "الوادي الجديد",
+      "governorate_en": "New Valley",
+      "name_ar": "بلاط",
+      "name_en": "Balat",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "مرسى مطروح",
+      "name_en": "Marsa Matrouh",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "الحمام",
+      "name_en": "El Hammam",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "العلمين",
+      "name_en": "El Alamein",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "الضبعة",
+      "name_en": "El Dabaa",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "النجيلة",
+      "name_en": "El Negaila",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "سيدي براني",
+      "name_en": "Sidi Barrani",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "السلوم",
+      "name_en": "El Salloum",
+      "sort_order": 7
+    },
+    {
+      "governorate_code": "EG33",
+      "governorate_ar": "مطروح",
+      "governorate_en": "Matrouh",
+      "name_ar": "سيوة",
+      "name_en": "Siwa",
+      "sort_order": 8
+    },
+    {
+      "governorate_code": "EG34",
+      "governorate_ar": "شمال سيناء",
+      "governorate_en": "North Sinai",
+      "name_ar": "العريش",
+      "name_en": "El Arish",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG34",
+      "governorate_ar": "شمال سيناء",
+      "governorate_en": "North Sinai",
+      "name_ar": "الشيخ زويد",
+      "name_en": "Sheikh Zuweid",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG34",
+      "governorate_ar": "شمال سيناء",
+      "governorate_en": "North Sinai",
+      "name_ar": "رفح",
+      "name_en": "Rafah",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG34",
+      "governorate_ar": "شمال سيناء",
+      "governorate_en": "North Sinai",
+      "name_ar": "بئر العبد",
+      "name_en": "Bir El Abd",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG34",
+      "governorate_ar": "شمال سيناء",
+      "governorate_en": "North Sinai",
+      "name_ar": "الحسنة",
+      "name_en": "El Hasana",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG34",
+      "governorate_ar": "شمال سيناء",
+      "governorate_en": "North Sinai",
+      "name_ar": "نخل",
+      "name_en": "Nakhl",
+      "sort_order": 6
+    },
+    {
+      "governorate_code": "EG35",
+      "governorate_ar": "جنوب سيناء",
+      "governorate_en": "South Sinai",
+      "name_ar": "شرم الشيخ",
+      "name_en": "Sharm El Sheikh",
+      "sort_order": 1
+    },
+    {
+      "governorate_code": "EG35",
+      "governorate_ar": "جنوب سيناء",
+      "governorate_en": "South Sinai",
+      "name_ar": "الطور",
+      "name_en": "El Tor",
+      "sort_order": 2
+    },
+    {
+      "governorate_code": "EG35",
+      "governorate_ar": "جنوب سيناء",
+      "governorate_en": "South Sinai",
+      "name_ar": "دهب",
+      "name_en": "Dahab",
+      "sort_order": 3
+    },
+    {
+      "governorate_code": "EG35",
+      "governorate_ar": "جنوب سيناء",
+      "governorate_en": "South Sinai",
+      "name_ar": "نويبع",
+      "name_en": "Nuweiba",
+      "sort_order": 4
+    },
+    {
+      "governorate_code": "EG35",
+      "governorate_ar": "جنوب سيناء",
+      "governorate_en": "South Sinai",
+      "name_ar": "سانت كاترين",
+      "name_en": "Saint Catherine",
+      "sort_order": 5
+    },
+    {
+      "governorate_code": "EG35",
+      "governorate_ar": "جنوب سيناء",
+      "governorate_en": "South Sinai",
+      "name_ar": "طابا",
+      "name_en": "Taba",
+      "sort_order": 6
+    }
+  ]
+}

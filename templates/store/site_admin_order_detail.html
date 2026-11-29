@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ order.order_number }} | WoodFlow{% endblock %}
+{% block content %}
+<section class="wf-admin-page-head"><div class="container"><a class="wf-back-link" href="{% url 'site_admin_orders' %}" data-language-en="← Back to orders" data-language-ar="← العودة للطلبات">← Back to orders</a><span class="wf-kicker" data-language-en="ORDER MANAGEMENT" data-language-ar="إدارة الطلب">ORDER MANAGEMENT</span><h1>{{ order.order_number }}</h1><p>{{ order.customer_name }} · {{ order.phone }} · {{ order.created_at|date:'d M Y, H:i' }}</p></div></section>
+<section class="section container wf-admin-order-layout">
+  <div class="wf-admin-order-main">
+    <div class="panel">
+      <div class="panel-heading"><h2 data-language-en="Order items" data-language-ar="منتجات الطلب">Order items</h2><span class="status-pill">{{ order.get_status_display }}</span></div>
+      {% for item in order.items.all %}
+      <div class="wf-admin-line-item"><div>{% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% elif item.product.image_url %}<img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">{% else %}<span class="wf-admin-no-image">WF</span>{% endif %}</div><section><strong>{{ item.product.name }}</strong><small>Qty {{ item.quantity }}{% if item.requested_style %} · {{ item.requested_style }}{% endif %}{% if item.requested_color %} · {{ item.requested_color }}{% endif %}{% if item.requested_wood_type %} · {{ item.requested_wood_type }}{% endif %}{% if item.requested_size %} · {{ item.requested_size }}{% endif %}{% if item.requested_length_cm and item.requested_width_cm %}<br>{{ item.requested_length_cm }} × {{ item.requested_width_cm }} cm{% endif %}{% if item.customization_notes %}<br>{{ item.customization_notes }}{% endif %}</small></section><b>EGP {{ item.subtotal|floatformat:2 }}</b></div>
+      {% endfor %}
+      <div class="wf-admin-total"><span>Order total</span><strong>EGP {{ order.total|floatformat:2 }}</strong></div>
+    </div>
+
+    {% if can_edit_full_order %}
+    <div class="panel wf-admin-edit-panel">
+      <div class="panel-heading"><h2 data-language-en="Full order control" data-language-ar="التحكم الكامل في الطلب">Full order control</h2><small data-language-en="Administrator access · changes are recorded" data-language-ar="صلاحية المدير · يتم تسجيل التعديلات">Administrator access · changes are recorded</small></div>
+      <form method="post" class="wf-admin-form" data-validation-form>{% csrf_token %}<input type="hidden" name="action" value="update">
+        {% if form.non_field_errors %}<div class="wf-form-error-summary">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="wf-admin-form-grid">{% for field in form %}<div class="form-field {% if field.name == 'address' or field.name == 'delivery_instructions' %}wf-admin-wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}</div>
+        <h3 data-language-en="Order line items" data-language-ar="عناصر الطلب">Order line items</h3>{{ item_formset.management_form }}{% for item_form in item_formset %}<div class="wf-admin-item-edit"><div class="wf-admin-form-grid">{% for field in item_form.visible_fields %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}</div>{% for hidden in item_form.hidden_fields %}{{ hidden }}{% endfor %}</div>{% endfor %}{% if item_formset.non_form_errors %}<div class="field-error">{{ item_formset.non_form_errors }}</div>{% endif %}
+        <button type="submit" class="wf-button wf-button-dark" data-language-en="Save all order changes" data-language-ar="حفظ كل تعديلات الطلب">Save all order changes <span>→</span></button>
+      </form>
+    </div>
+    {% elif can_change_status %}
+    <div class="panel wf-admin-edit-panel">
+      <div class="panel-heading"><h2 data-language-en="Factory decision" data-language-ar="قرار المصنع">Factory decision</h2><small data-language-en="Limited employee permission" data-language-ar="صلاحية موظف محدودة">Limited employee permission</small></div>
+      <p class="muted" data-language-en="You can update the factory decision only. Customer details, payment information and order items can only be changed by one of the two full administrators." data-language-ar="تقدر تحدّث قرار المصنع فقط. بيانات العميل والدفع والمنتجات لا يعدلها إلا أحد حسابي الإدارة بصلاحية كاملة.">You can update the factory decision only. Customer details, payment information and order items can only be changed by one of the two full administrators.</p>
+      <form method="post" class="wf-admin-form">{% csrf_token %}<input type="hidden" name="action" value="decision"><div class="form-field"><label for="id_status">{{ decision_form.status.label }}</label>{{ decision_form.status }}<div class="form-field"><label for="{{ decision_form.estimated_delivery.id_for_label }}" data-language-en="Exact delivery date" data-language-ar="يوم التوصيل المحدد">Exact delivery date</label>{{ decision_form.estimated_delivery }}{% for error in decision_form.estimated_delivery.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% for error in decision_form.status.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% if not decision_form.fields.status.disabled %}<button type="submit" class="wf-button wf-button-dark" data-language-en="Save factory decision" data-language-ar="حفظ قرار المصنع">Save factory decision <span>→</span></button>{% else %}<p class="muted" data-language-en="This order is closed. No more factory decisions are available." data-language-ar="الطلب مغلق، ولا توجد قرارات إضافية متاحة.">This order is closed. No more factory decisions are available.</p>{% endif %}</form>
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="wf-admin-order-side">
+    <div class="panel">
+      <div class="panel-heading"><h2 data-language-en="Customer communication" data-language-ar="التواصل مع العميل">Customer communication</h2></div>
+      <form method="post" class="wf-admin-message-form">{% csrf_token %}<input type="hidden" name="action" value="message"><label for="order-message" data-language-en="Send a private message" data-language-ar="إرسال رسالة خاصة">Send a private message</label><textarea class="form-control" id="order-message" name="body" maxlength="3000" rows="4" required placeholder="Write a clear update or reply for the customer..."></textarea><button class="wf-button wf-button-dark" type="submit" data-language-en="Send to customer" data-language-ar="إرسال للعميل">Send to customer <span>↗</span></button><small data-language-en="The message appears in the customer's order page and account notifications." data-language-ar="الرسالة هتظهر في تفاصيل الطلب وإشعارات حساب العميل.">The message appears in the customer's order page and account notifications.</small></form>
+      <div class="wf-admin-message-thread">{% for message in order_messages %}<article class="wf-order-message {% if message.is_factory_message %}is-factory{% endif %}"><div><strong>{% if message.is_factory_message %}WoodFlow Factory{% else %}{{ message.author.get_username|default:'Customer' }}{% endif %}</strong><time>{{ message.created_at|date:'d M Y · H:i' }}</time></div><p>{{ message.body|linebreaksbr }}</p></article>{% empty %}<p class="muted">No messages yet.</p>{% endfor %}</div>
+    </div>
+    <div class="panel wf-customer-summary">
+      <h3 data-language-en="Customer information" data-language-ar="بيانات العميل">Customer information</h3>
+      {% if order.customer %}<strong>{{ order.customer.get_username }}</strong><p>{{ order.customer.email }}</p>{% if is_owner %}<a href="{% url 'site_admin_accounts' %}" data-language-en="Open account management ↗" data-language-ar="إدارة الحسابات ↗">Open account management ↗</a>{% endif %}{% else %}<p>This order has no linked account (legacy record).</p>{% endif %}
+      <hr><p><strong data-language-en="Delivery address" data-language-ar="عنوان التوصيل">Delivery address</strong><br>{{ order.address }}{% if order.building_number %}<br>Building {{ order.building_number }}{% endif %}{% if order.governorate %}<br>{{ order.governorate.name_en }}{% endif %}{% if order.district %}, {{ order.district.name_en }}{% endif %}</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}

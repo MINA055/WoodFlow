@@ -1,0 +1,328 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ woodflow_server_language|default:'en' }}" dir="{% if woodflow_server_language == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WoodFlow | Furniture Factory{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261129-visual-admin-2">
+  <link rel="stylesheet" href="{% static 'css/navigation-polish.css' %}?v=20261129-visual-admin-2">
+  <link rel="stylesheet" href="{% static 'css/enhancements.css' %}?v=20261129-visual-admin-2">
+  <link rel="stylesheet" href="{% static 'css/woodflow-world.css' %}?v=20261129-visual-admin-2">
+  <link rel="stylesheet" href="{% static 'css/ui-recovery.css' %}?v=20261129-visual-admin-2">
+  <link rel="stylesheet" href="{% static 'css/refinements.css' %}?v=20261129-visual-admin-2">
+  <link rel="stylesheet" href="{% static 'css/home-hero-editorial.css' %}?v=20261129-hero-editorial-1">
+</head>
+<body class="{% if request.resolver_match.url_name == 'home' %}wf-home-page{% endif %}">
+  {% if portal_mode == 'staff' %}
+  <header class="site-header staff-header portal-login-header"><div class="container nav-wrap"><a href="{% url 'staff_login' %}" class="brand"><span class="brand-mark">W</span><span>WOOD<span class="brand-accent">FLOW</span><small>STAFF PORTAL</small></span></a><nav class="main-nav"><div class="language-switcher" role="group" aria-label="Switch website language"><button type="button" class="language-button" data-language-choice="en">EN</button><span class="language-divider"></span><button type="button" class="language-button" data-language-choice="ar">عربي</button></div></nav></div></header>
+  {% elif user.is_authenticated and user.is_staff %}
+  <header class="site-header staff-header">
+    <div class="container nav-wrap">
+      <a href="{% if user.is_superuser %}{% url 'manager_dashboard' %}{% elif woodflow_staff_role == 'support' %}{% url 'support_queue' %}{% elif woodflow_staff_role == 'catalogue' %}{% url 'site_admin_products' %}{% else %}{% url 'site_admin_orders' %}{% endif %}" class="brand">
+        <span class="brand-mark">W</span><span>WOOD<span class="brand-accent">FLOW</span><small data-language-en="STAFF WORKSPACE" data-language-ar="مساحة عمل الموظفين">STAFF WORKSPACE</small></span>
+      </a>
+      <nav class="main-nav">
+        <div class="nav-links">
+          {% if user.is_superuser %}
+            <a href="{% url 'manager_dashboard' %}" data-language-en="Owner dashboard" data-language-ar="لوحة الإدارة الرئيسية">Owner dashboard</a>
+            <a href="{% url 'site_admin_orders' %}" data-language-en="Orders" data-language-ar="الطلبات">Orders</a>
+            <a href="{% url 'site_admin_products' %}" data-language-en="Products" data-language-ar="المنتجات">Products</a>
+            <a href="{% url 'support_queue' %}" data-language-en="Support" data-language-ar="الدعم">Support</a>
+            <a class="nav-admin-action" href="{% url 'site_admin' %}" data-language-en="Website settings" data-language-ar="إدارة الموقع">Website settings</a>
+          {% elif woodflow_staff_role == 'orders' %}
+            <a href="{% url 'site_admin_orders' %}" data-language-en="Orders" data-language-ar="الطلبات">Orders</a>
+          {% elif woodflow_staff_role == 'support' %}
+            <a href="{% url 'support_queue' %}" data-language-en="Support queue" data-language-ar="قائمة الدعم">Support queue</a>
+          {% elif woodflow_staff_role == 'catalogue' %}
+            <a href="{% url 'site_admin_products' %}" data-language-en="Products" data-language-ar="المنتجات">Products</a>
+            <a href="{% url 'site_admin_categories' %}" data-language-en="Categories" data-language-ar="الفئات">Categories</a>
+          {% endif %}
+          <a href="{% url 'notifications' %}" data-language-en="Notifications" data-language-ar="الإشعارات">Notifications{% if woodflow_unread_notification_count %} <span class="wf-notification-badge">{{ woodflow_unread_notification_count }}</span>{% endif %}</a>
+          <a href="{% url 'home' %}" data-language-en="Public website" data-language-ar="موقع العملاء">Public website</a>
+        </div>
+        <div class="nav-utilities">{% include 'shared/account_menu.html' with role_label='STAFF WORKSPACE' %}
+          <div class="language-switcher" role="group" aria-label="Switch website language"><button type="button" class="language-button" data-language-choice="en">EN</button><span class="language-divider"></span><button type="button" class="language-button" data-language-choice="ar">عربي</button></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  {% else %}
+  <header class="site-header customer-header"><div class="container nav-wrap"><a href="{% url 'home' %}" class="brand"><span class="brand-mark">W</span><span>WOOD<span class="brand-accent">FLOW</span><small data-language-en="Furniture made personal" data-language-ar="أثاث على ذوقك">Furniture made personal</small></span></a><nav class="main-nav"><div class="nav-links"><a href="{% url 'product_list' %}" data-language-en="Furniture" data-language-ar="الأثاث">Furniture</a><a href="{% url 'design_assistant' %}" data-language-en="Discover your style" data-language-ar="اكتشف ذوقك">Discover your style</a><a href="{% url 'how_to_order' %}" data-language-en="How to order" data-language-ar="كيفية الطلب">How to order</a>{% if user.is_authenticated %}<a href="{% url 'my_orders' %}" data-language-en="My orders" data-language-ar="طلباتي">My orders</a><a href="{% url 'notifications' %}" data-language-en="Messages" data-language-ar="رسائلي">Messages{% if woodflow_unread_notification_count %} <span class="wf-notification-badge">{{ woodflow_unread_notification_count }}</span>{% endif %}</a>{% endif %}<a class="wf-nav-cart" href="{% url 'cart' %}"><span data-language-en="Basket" data-language-ar="السلة">Basket</span> <b>{% if user.is_authenticated %}{{ woodflow_cart_count }}{% else %}↗{% endif %}</b></a></div><div class="nav-utilities">{% if user.is_authenticated %}{% include 'shared/account_menu.html' with role_label='CUSTOMER ACCOUNT' %}{% else %}<details class="nav-account-menu nav-account-guest wf-profile-menu"><summary aria-label="Open account options"><span class="account-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.2 20c.5-3.5 3.1-5.6 6.8-5.6s6.3 2.1 6.8 5.6"></path></svg></span><span class="guest-account-label" data-language-en="Account" data-language-ar="حسابي">Account</span><span class="nav-account-chevron">⌄</span></summary><div class="nav-account-dropdown guest-account-dropdown wf-profile-dropdown"><span class="account-dropdown-label" data-language-en="WELCOME TO WOODFLOW" data-language-ar="أهلاً بيك في وود فلو">WELCOME TO WOODFLOW</span><strong class="account-dropdown-name" data-language-en="Your account" data-language-ar="حسابك الشخصي">Your account</strong><a href="{% url 'login' %}" class="account-choice account-choice-login"><span>↗</span><span><strong data-language-en="Sign in" data-language-ar="تسجيل الدخول">Sign in</strong><small data-language-en="Continue to your account" data-language-ar="ادخل على حسابك">Continue to your account</small></span></a><a href="{% url 'register' %}" class="account-choice account-choice-register"><span>＋</span><span><strong data-language-en="Sign up" data-language-ar="إنشاء حساب">Sign up</strong><small data-language-en="Create an account to place and track orders" data-language-ar="أنشئ حسابًا لإتمام الطلبات ومتابعتها">Create an account to place and track orders</small></span></a></div></details>{% endif %}<div class="language-switcher" role="group" aria-label="Switch website language"><button type="button" class="language-button" data-language-choice="en">EN</button><span class="language-divider"></span><button type="button" class="language-button" data-language-choice="ar">عربي</button></div></div></nav></div></header>
+  {% endif %}
+  <div id="wf-toast-stack" class="wf-toast-stack" aria-live="polite" aria-atomic="false">
+    {% if messages %}{% for message in messages %}<div class="wf-toast {{ message.tags|default:'info' }}" role="status">{{ message }}</div>{% endfor %}{% endif %}
+  </div>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer wf-public-footer">
+    <div class="container">
+      <div class="wf-footer-main">
+        <div class="wf-footer-brand">
+          <a class="wf-footer-wordmark" href="{% url 'home' %}">WOODFLOW<span>W</span></a>
+          <p data-language-en="{{ woodflow_site_content.footer_note_en|default:'Thoughtfully made furniture, directly from the factory.' }}" data-language-ar="{{ woodflow_site_content.footer_note_ar|default:'أثاث متصمم بعناية، مباشرة من المصنع.' }}">{{ woodflow_site_content.footer_note_en|default:'Thoughtfully made furniture, directly from the factory.' }}</p>
+        </div>
+        <nav class="wf-footer-links" aria-label="Explore WoodFlow">
+          <strong data-language-en="Explore" data-language-ar="اكتشف">Explore</strong>
+          <a href="{% url 'product_list' %}" data-language-en="Furniture collection" data-language-ar="مجموعة الأثاث">Furniture collection</a>
+          <a href="{% url 'about' %}" data-language-en="About us" data-language-ar="ماذا عنا">About us</a>
+          <a href="{% url 'how_to_order' %}" data-language-en="How to order" data-language-ar="كيفية الطلب">How to order</a>
+          <a href="{% url 'design_assistant' %}" data-language-en="Discover your style" data-language-ar="اكتشف ذوقك">Discover your style</a>
+        </nav>
+        <div class="wf-footer-links wf-footer-contact">
+          <strong data-language-en="Contact" data-language-ar="تواصل معنا">Contact</strong>
+          {% if woodflow_site_content.contact_phone %}<a href="tel:{{ woodflow_site_content.contact_phone }}">{{ woodflow_site_content.contact_phone }}</a>{% endif %}
+          {% if woodflow_site_content.contact_email %}<a href="mailto:{{ woodflow_site_content.contact_email }}">{{ woodflow_site_content.contact_email }}</a>{% endif %}
+          <div class="wf-social-links">
+            {% if woodflow_site_content.facebook_url %}<a href="{{ woodflow_site_content.facebook_url }}" target="_blank" rel="noopener" data-language-en="Facebook" data-language-ar="فيسبوك">Facebook</a>{% endif %}
+            {% if woodflow_site_content.instagram_url %}<a href="{{ woodflow_site_content.instagram_url }}" target="_blank" rel="noopener" data-language-en="Instagram" data-language-ar="إنستجرام">Instagram</a>{% endif %}
+            {% if woodflow_site_content.whatsapp_url %}<a href="{{ woodflow_site_content.whatsapp_url }}" target="_blank" rel="noopener" data-language-en="WhatsApp" data-language-ar="واتساب">WhatsApp</a>{% endif %}
+            {% if woodflow_site_content.tiktok_url %}<a href="{{ woodflow_site_content.tiktok_url }}" target="_blank" rel="noopener" data-language-en="TikTok" data-language-ar="تيك توك">TikTok</a>{% endif %}
+            {% if woodflow_site_content.youtube_url %}<a href="{{ woodflow_site_content.youtube_url }}" target="_blank" rel="noopener" data-language-en="YouTube" data-language-ar="يوتيوب">YouTube</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="wf-footer-bottom"><span>© {% now "Y" %} WOODFLOW</span><span data-language-en="Furniture, made personal." data-language-ar="أثاث على ذوقك.">Furniture, made personal.</span></div>
+    </div>
+  </footer>
+  {% if not user.is_staff %}
+  <section id="woodflow-chatbot" class="wf-chatbot" aria-label="WoodFlow customer support" data-message-url="{% url 'chatbot_message' %}" data-support-url="{% url 'support_create_ticket' %}">
+    <button type="button" class="wf-chat-launcher" id="wf-chat-launcher" aria-expanded="false" aria-controls="wf-chat-panel"><span aria-hidden="true">✦</span> <span data-language-en="Ask WoodFlow" data-language-ar="اسأل وود فلو">Ask WoodFlow</span></button>
+    <div class="wf-chat-panel" id="wf-chat-panel" hidden>
+      <header class="wf-chat-header"><div><strong data-language-en="WoodFlow Assistant" data-language-ar="مساعد وود فلو">WoodFlow Assistant</strong><small data-language-en="Order help · Factory support" data-language-ar="مساعدة الطلبات · التواصل مع المصنع">Order help · Factory support</small></div><button type="button" id="wf-chat-close" aria-label="Close chat">×</button></header>
+      <div class="wf-chat-mode-tabs" role="tablist" aria-label="Support option">
+        <button type="button" class="active" id="wf-mode-faq" role="tab" aria-selected="true" data-chat-mode="faq" data-language-en="Ask the chatbot" data-language-ar="اسأل الشات بوت">Ask the chatbot</button>
+        <button type="button" id="wf-mode-support" role="tab" aria-selected="false" data-chat-mode="support" data-language-en="Contact the factory" data-language-ar="تواصل مع المصنع">Contact the factory</button>
+      </div>
+      <div id="wf-chat-faq-view" class="wf-chat-view" data-chat-view="faq">
+        <p class="wf-chat-intro" data-language-en="Choose a common question or type your own question below." data-language-ar="اختار سؤالًا شائعًا أو اكتب سؤالك تحت.">Choose a common question or type your own question below.</p>
+        <div class="wf-chat-faq-list" id="wf-chat-faq-list">
+          {% for faq in woodflow_chatbot_faqs %}<button type="button" class="wf-chat-faq-chip" data-faq-id="{{ faq.pk }}" data-faq-question="{{ faq.display_question|escape }}" data-language-en="{{ faq.question_en|default:faq.question|escape }}" data-language-ar="{{ faq.question_ar|default:faq.question|escape }}">{{ faq.display_question }}</button>{% empty %}<p class="muted" data-language-en="No suggested questions are available yet. You can still type a question or contact the factory." data-language-ar="مفيش أسئلة مقترحة متاحة حاليًا. تقدر تكتب سؤالك أو تتواصل مع المصنع.">No suggested questions are available yet. You can still type a question or contact the factory.</p>{% endfor %}
+        </div>
+        <div class="wf-chat-faq-list wf-chat-remaining-faq-list" id="wf-chat-remaining-faq-list" hidden>
+          {% for faq in woodflow_chatbot_remaining_faqs %}<button type="button" class="wf-chat-faq-chip" data-faq-id="{{ faq.pk }}" data-faq-question="{{ faq.display_question|escape }}" data-language-en="{{ faq.question_en|default:faq.question|escape }}" data-language-ar="{{ faq.question_ar|default:faq.question|escape }}">{{ faq.display_question }}</button>{% empty %}<p class="muted" data-language-en="No additional active FAQs are available." data-language-ar="مفيش أسئلة شائعة إضافية مفعّلة حاليًا.">No additional active FAQs are available.</p>{% endfor %}
+        </div>
+        <div class="wf-chat-messages" id="wf-chat-messages" role="log" aria-live="polite"><div class="wf-chat-message bot" data-language-en="Hello! I can answer from WoodFlow's saved factory information and check your order after you sign in." data-language-ar="أهلًا بيك في وود فلو! أقدر أجاوب من المعلومات المسجلة وأراجع الأوردر بعد تسجيل الدخول.">Hello! I can answer from WoodFlow's saved factory information and check your order after you sign in.</div></div>
+        <div class="wf-chat-actions" id="wf-chat-actions" aria-label="Conversation actions"></div>
+        <form id="wf-chat-form" class="wf-chat-input-form">{% csrf_token %}<label class="visually-hidden" for="wf-chat-input">Your question</label><input id="wf-chat-input" name="message" maxlength="600" autocomplete="off" placeholder="Type your question…" data-language-en-placeholder="Type your question…" data-language-ar-placeholder="اكتب سؤالك هنا…" required><button type="submit" data-language-en="Send" data-language-ar="إرسال">Send</button></form>
+        <button type="button" id="wf-support-open" class="wf-support-open" data-chat-mode="support" data-language-en="My question isn't listed — contact the factory" data-language-ar="سؤالي مش موجود — تواصل مع المصنع">My question isn't listed — contact the factory</button>
+      </div>
+      <div id="wf-chat-support-view" class="wf-chat-view" data-chat-view="support" hidden>
+        <form id="wf-support-form" class="wf-support-form">{% csrf_token %}<h3 data-language-en="Contact the factory" data-language-ar="طلب تواصل من المصنع">Contact the factory</h3><p class="muted" data-language-en="A team member will review this request. Keep the reference number after submitting." data-language-ar="فرد من الفريق هيراجع الطلب. احتفظ بالرقم المرجعي بعد الإرسال.">A team member will review this request. Keep the reference number after submitting.</p><div class="form-field"><label for="wf-support-name" data-language-en="Name *" data-language-ar="الاسم *">Name *</label><input class="form-control" id="wf-support-name" name="customer_name" maxlength="140" required value="{% if user.is_authenticated %}{{ user.get_full_name|default:user.get_username }}{% endif %}"></div><div class="form-field"><label for="wf-support-phone" data-language-en="Mobile number *" data-language-ar="رقم الموبايل *">Mobile number *</label><input class="form-control" id="wf-support-phone" name="phone" maxlength="30" required></div><div class="form-field"><label for="wf-support-email" data-language-en="Email (optional)" data-language-ar="البريد الإلكتروني (اختياري)">Email (optional)</label><input class="form-control" id="wf-support-email" type="email" name="email" maxlength="254" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}"></div><div class="form-field"><label for="wf-support-order" data-language-en="Order code (if relevant)" data-language-ar="كود الأوردر (لو مرتبط بطلب)">Order code (if relevant)</label><input class="form-control" id="wf-support-order" name="order_reference" maxlength="40" placeholder="WF-YYMMDD-XXXX"></div><div class="form-field"><label for="wf-support-type" data-language-en="Request type" data-language-ar="نوع الطلب">Request type</label><select class="form-control" id="wf-support-type" name="ticket_type"><option value="general" data-language-en="General question" data-language-ar="استفسار عام">General question</option><option value="order" data-language-en="Order issue" data-language-ar="مشكلة في أوردر">Order issue</option><option value="product" data-language-en="Product or design" data-language-ar="منتج أو تصميم">Product or design</option><option value="delivery" data-language-en="Delivery" data-language-ar="التوصيل">Delivery</option><option value="payment" data-language-en="Payment" data-language-ar="الدفع">Payment</option><option value="complaint" data-language-en="Complaint" data-language-ar="شكوى">Complaint</option><option value="other" data-language-en="Other" data-language-ar="أخرى">Other</option></select></div><div class="form-field"><label for="wf-support-subject" data-language-en="Short subject" data-language-ar="عنوان مختصر">Short subject</label><input class="form-control" id="wf-support-subject" name="subject" maxlength="200" placeholder="Short summary" data-language-en-placeholder="Short summary" data-language-ar-placeholder="ملخص مختصر"></div><div class="form-field"><label for="wf-support-description" data-language-en="Details *" data-language-ar="تفاصيل المشكلة *">Details *</label><textarea class="form-control" id="wf-support-description" name="description" rows="3" maxlength="3000" required></textarea></div><button type="submit" class="button button-dark full-button" data-language-en="Submit contact request" data-language-ar="تسجيل طلب التواصل">Submit contact request</button><p class="wf-support-result" id="wf-support-result" role="status"></p></form>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  <script src="{% static 'js/language.js' %}?v=20261129-visual-admin-2" defer></script>
+  <script src="{% static 'js/order_customization.js' %}?v=20261129-visual-admin-2" defer></script>
+  <script src="{% static 'js/locations.js' %}?v=20261129-visual-admin-2" defer></script>
+  <script src="{% static 'js/chatbot.js' %}?v=20261129-visual-admin-2" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.field-error').forEach(function (error) {
+        var wrapper = error.closest('.form-field');
+        var control = wrapper ? wrapper.querySelector('input, select, textarea') : null;
+        if (control) control.setAttribute('aria-invalid', 'true');
+      });
+      var errorSummary = document.querySelector('.wf-form-error-summary, .design-form-errors, .account-errors');
+      var firstInvalid = document.querySelector('[aria-invalid="true"]');
+      if (!firstInvalid && errorSummary) {
+        var firstErrorLink = errorSummary.querySelector('a[href^="#"]');
+        if (firstErrorLink) firstInvalid = document.querySelector(firstErrorLink.getAttribute('href'));
+      }
+      if (firstInvalid) {
+        window.setTimeout(function () {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof firstInvalid.focus === 'function') firstInvalid.focus({ preventScroll: true });
+        }, 80);
+      }
+      var checkoutForm = document.querySelector('.wf-checkout-form');
+      if (checkoutForm) {
+        var clearClientFieldError = function (control) {
+          control.removeAttribute('aria-invalid');
+          var wrapper = control.closest('.form-field');
+          var clientError = wrapper && wrapper.querySelector('.wf-client-error');
+          if (clientError) clientError.remove();
+        };
+        checkoutForm.querySelectorAll('input, select, textarea').forEach(function (control) {
+          control.addEventListener('input', function () { clearClientFieldError(control); });
+          control.addEventListener('change', function () { clearClientFieldError(control); });
+        });
+        checkoutForm.addEventListener('submit', function (event) {
+          checkoutForm.querySelectorAll('.wf-client-error').forEach(function (error) { error.remove(); });
+          checkoutForm.querySelectorAll('[aria-invalid="true"]').forEach(function (control) { control.removeAttribute('aria-invalid'); });
+          var controls = Array.prototype.slice.call(checkoutForm.querySelectorAll('input[required], select[required], textarea[required]'));
+          var checkedRadioGroups = {};
+          var firstMissing = null;
+          controls.forEach(function (control) {
+            if (control.disabled) return;
+            if (control.type === 'radio') {
+              if (checkedRadioGroups[control.name]) return;
+              checkedRadioGroups[control.name] = true;
+              var group = checkoutForm.querySelectorAll('input[type="radio"][name="' + control.name + '"]');
+              if (Array.prototype.some.call(group, function (radio) { return radio.checked; })) return;
+            } else if (control.type === 'checkbox') {
+              if (control.checked) return;
+            } else if (String(control.value || '').trim()) {
+              if (control.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(control.value.trim())) return;
+            }
+            var wrapper = control.closest('.form-field');
+            var label = wrapper && wrapper.querySelector('label');
+            var fieldName = label ? label.textContent.replace('*', '').trim().toLowerCase() : 'this field';
+            var message = control.type === 'email' && control.value.trim()
+              ? 'Enter a valid email address.'
+              : (control.tagName === 'SELECT' ? 'Please choose ' + fieldName + '.' : 'Please enter ' + fieldName + '.');
+            var error = document.createElement('small');
+            error.className = 'field-error wf-client-error';
+            error.setAttribute('role', 'alert');
+            error.textContent = message;
+            if (wrapper) wrapper.appendChild(error);
+            control.setAttribute('aria-invalid', 'true');
+            if (!firstMissing) firstMissing = control;
+          });
+          if (firstMissing) {
+            event.preventDefault();
+            firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstMissing.focus({ preventScroll: true });
+          }
+        });
+        var savedAddressSelect = checkoutForm.querySelector('[data-saved-address-select]');
+        var addressRequiredFields = ['governorate', 'district', 'address'];
+        var updateAddressRequirements = function () {
+          var usingSaved = savedAddressSelect && !!savedAddressSelect.value;
+          addressRequiredFields.forEach(function (name) {
+            var control = checkoutForm.querySelector('[name="' + name + '"]');
+            if (control) {
+              if (usingSaved) control.removeAttribute('required');
+              else control.setAttribute('required', 'required');
+            }
+          });
+        };
+        if (savedAddressSelect) savedAddressSelect.addEventListener('change', updateAddressRequirements);
+        updateAddressRequirements();
+      }
+      if (window.location.hash) {
+        var hashTarget = document.getElementById(window.location.hash.slice(1));
+        if (hashTarget && /^(INPUT|SELECT|TEXTAREA)$/.test(hashTarget.tagName)) {
+          window.setTimeout(function () { hashTarget.focus({ preventScroll: true }); hashTarget.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+        }
+      }
+      document.querySelectorAll('.wf-toast').forEach(function (toast, index) {
+        window.setTimeout(function () { toast.classList.add('is-hiding'); window.setTimeout(function () { toast.remove(); }, 300); }, 4000 + (index * 150));
+      });
+      document.querySelectorAll('[data-open-chatbot]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var launcher = document.getElementById('wf-chat-launcher');
+          if (launcher) launcher.click();
+          var panel = document.getElementById('wf-chat-panel');
+          if (panel && !panel.hidden) {
+            var supportTab = document.getElementById('wf-mode-support');
+            if (supportTab) supportTab.click();
+          }
+        });
+      });
+      document.querySelectorAll('[data-cancel-reason]').forEach(function (select) {
+        var form = select.closest('[data-order-cancel-form]');
+        var wrapper = form ? form.querySelector('[data-cancel-other-wrap]') : null;
+        var other = form ? form.querySelector('[data-cancel-other]') : null;
+        var updateOtherReason = function () {
+          var show = select.value === 'other';
+          if (wrapper) wrapper.hidden = !show;
+          if (other) other.required = show;
+        };
+        select.addEventListener('change', updateOtherReason);
+        updateOtherReason();
+      });
+      document.querySelectorAll('[data-copy-value]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+          var value = button.getAttribute('data-copy-value') || '';
+          if (!value) return;
+          try {
+            if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+            else {
+              var fallback = document.createElement('textarea'); fallback.value = value; fallback.style.position = 'fixed'; fallback.style.opacity = '0'; document.body.appendChild(fallback); fallback.select(); document.execCommand('copy'); fallback.remove();
+            }
+            var oldText = button.textContent; button.textContent = 'Copied ✓'; window.setTimeout(function () { button.textContent = oldText; }, 1800);
+          } catch (_error) { button.textContent = value; }
+        });
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var main = document.querySelector('main');
+      if (!main || main.querySelector('.wf-back-link') || main.querySelector('.wf-home-hero')) return;
+      var path = location.pathname;
+      if (path === '/' || path === '') return;
+      var fallback = '/';
+      if (path.startsWith('/site-admin/products/')) fallback = '/site-admin/products/';
+      else if (path.startsWith('/site-admin/orders/')) fallback = '/site-admin/orders/';
+      else if (path.startsWith('/site-admin/')) fallback = '/site-admin/';
+      else if (path.startsWith('/manager/')) fallback = '/';
+      else if (path.startsWith('/factory/')) fallback = '/factory/';
+      else if (path.startsWith('/support/')) fallback = '/support/';
+      else if (path.startsWith('/notifications/')) fallback = '/';
+      else if (path.startsWith('/cart/checkout')) fallback = '/cart/';
+      else if (path.startsWith('/cart/')) fallback = '/products/';
+      else if (path.startsWith('/my-orders/')) fallback = '/my-orders/';
+      else if (path.startsWith('/account/')) fallback = '/';
+      else if (path.includes('/customize/')) fallback = path.replace(/customize\/?$/, '');
+      else if (path.startsWith('/products/')) fallback = '/products/';
+
+      var safeReferrer = '';
+      try {
+        if (document.referrer && new URL(document.referrer).origin === location.origin) {
+          safeReferrer = document.referrer;
+        }
+      } catch (_) {}
+
+      var link = document.createElement('a');
+      link.className = 'wf-back-link wf-global-page-back';
+      link.href = safeReferrer || fallback;
+      link.setAttribute('data-language-en', '← Back');
+      link.setAttribute('data-language-ar', 'رجوع ←');
+      var lang = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl' ? 'ar' : 'en';
+      link.textContent = lang === 'ar' ? 'رجوع ←' : '← Back';
+
+      var host = main.querySelector('.container, .wf-admin-content, .wf-admin-form-wrap, .wf-page-intro') || main;
+      host.insertBefore(link, host.firstChild);
+    });
+  </script>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var hero = document.querySelector('.wf-home-hero-redesigned');
+      var media = document.querySelector('.wf-home-hero-media');
+      if (hero && media) {
+        var scheduled = false;
+        var updateHeroBlur = function () {
+          var rect = hero.getBoundingClientRect();
+          var progress = Math.max(0, Math.min(1, (0 - rect.top) / Math.max(hero.offsetHeight * .72, 1)));
+          media.style.setProperty('--wf-scroll-blur', (progress * 7).toFixed(2) + 'px');
+          media.style.setProperty('--wf-scroll-dim', (0.12 + progress * 0.24).toFixed(2));
+          scheduled = false;
+        };
+        window.addEventListener('scroll', function () {
+          if (!scheduled) { scheduled = true; window.requestAnimationFrame(updateHeroBlur); }
+        }, { passive: true });
+        updateHeroBlur();
+      }
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.body.classList.add('wf-motion-ready');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+          });
+        }, { threshold: .12, rootMargin: '0px 0px -35px 0px' });
+        document.querySelectorAll('.wf-home-intro, .wf-home-action-card').forEach(function (node) {
+          node.classList.add('wf-reveal'); observer.observe(node);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

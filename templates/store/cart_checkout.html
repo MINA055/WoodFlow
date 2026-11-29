@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | WoodFlow{% endblock %}
+{% block content %}
+<section class="wf-page-intro"><div class="container"><span class="wf-kicker">FINAL STEP</span><h1>Where should we deliver?</h1><p>Confirm your contact details and choose how you would like to pay.</p></div></section>
+<section class="section container wf-checkout-layout">
+  <form method="post" class="form-panel wf-checkout-form" data-validation-form novalidate>{% csrf_token %}
+    <h2>Delivery details</h2>
+    <p class="muted">Fields marked with * are required. Select a saved address or enter a new one.</p>
+    {% if form.errors %}<div class="wf-form-error-summary" role="alert"><strong>Please check the highlighted fields.</strong><ul>{% for field in form %}{% for error in field.errors %}<li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>{% endfor %}{% endfor %}{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+    <div class="form-field"><label for="{{ form.saved_address.id_for_label }}">{{ form.saved_address.label }}</label>{{ form.saved_address }}{% for error in form.saved_address.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+    <div class="wf-checkout-fields">
+      <div class="form-field"><label for="{{ form.customer_name.id_for_label }}">Full name *</label>{{ form.customer_name }}{% for error in form.customer_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <div class="form-field"><label for="{{ form.phone.id_for_label }}">Mobile number *</label>{{ form.phone }}{% for error in form.phone.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <div class="form-field"><label for="{{ form.alternative_phone.id_for_label }}">Alternative phone</label>{{ form.alternative_phone }}</div>
+      <div class="form-field"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <div class="form-field"><label for="{{ form.governorate.id_for_label }}">Governorate *</label>{{ form.governorate }}{% for error in form.governorate.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <div class="form-field"><label for="{{ form.district.id_for_label }}">Area / district *</label>{{ form.district }}<small id="delivery-area-coverage-note" class="muted" data-default-note="Choose an area to check delivery coverage.">Choose an area to check delivery coverage.</small>{% for error in form.district.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <div class="form-field wf-checkout-wide"><label for="{{ form.address.id_for_label }}">Street address *</label>{{ form.address }}{% for error in form.address.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <div class="form-field"><label for="{{ form.building_number.id_for_label }}">Building number</label>{{ form.building_number }}</div>
+      <div class="form-field"><label for="{{ form.floor_number.id_for_label }}">Floor</label>{{ form.floor_number }}</div>
+      <div class="form-field"><label for="{{ form.apartment_number.id_for_label }}">Apartment</label>{{ form.apartment_number }}</div>
+      <div class="form-field wf-checkout-wide"><label for="{{ form.delivery_instructions.id_for_label }}">Landmark / delivery instructions</label>{{ form.delivery_instructions }}</div>
+    </div>
+    <label class="save-address-checkbox">{{ form.save_address_book }} <span>{{ form.save_address_book.label }}</span></label>
+    <div class="form-field" data-address-label-panel hidden><label for="{{ form.address_label.id_for_label }}">{{ form.address_label.label }}</label>{{ form.address_label }}</div>
+    <div class="wf-delivery-window-note"><strong data-language-en="Expected delivery: within 10 days" data-language-ar="التوصيل المتوقع: خلال 10 أيام">Expected delivery: within 10 days</strong><p data-language-en="When the factory receives and confirms your order, it will send you the exact delivery date." data-language-ar="لما المصنع يستقبل طلبك ويؤكده، هيبعتلك يوم التوصيل بالضبط.">When the factory receives and confirms your order, it will send you the exact delivery date.</p></div>
+    <div class="wf-checkout-divider"></div>
+    <h2>Payment method</h2>
+    <p class="muted">Choose cash or Visa / bank card. Card processing is enabled after the factory connects its payment provider.</p>
+    <div class="wf-payment-choices">{% for value,label in form.payment_method.field.choices %}<label><input type="radio" name="payment_method" value="{{ value }}" {% if form.payment_method.value == value or not form.payment_method.value and value == 'cash' %}checked{% endif %}><span><strong>{% if value == 'cash' %}Cash{% else %}Visa / bank card{% endif %}</strong><small>{% if value == 'cash' %}Pay when the order is delivered / collected{% else %}Choose card as your intended payment method{% endif %}</small></span></label>{% endfor %}</div>
+    <button type="submit" class="wf-button wf-button-dark wf-place-order">Place order <span>→</span></button>
+    <a class="wf-text-button" href="{% url 'cart' %}">← Return to cart</a>
+  </form>
+  <aside class="wf-checkout-summary"><span class="wf-kicker">YOUR ORDER</span><h2>Selected pieces</h2>{% for line in cart_lines %}<div class="wf-checkout-item"><div>{% if line.product.image %}<img src="{{ line.product.image.url }}" alt="{{ line.product.name }}">{% elif line.product.image_url %}<img src="{{ line.product.image_url }}" alt="{{ line.product.name }}">{% else %}<span>WF</span>{% endif %}</div><section><strong>{{ line.product.name }}</strong><small>Qty {{ line.quantity }}{% if line.requested_style %} · {{ line.requested_style }}{% endif %}{% if line.requested_color %} · {{ line.requested_color }}{% endif %}{% if line.requested_wood_type %} · {{ line.requested_wood_type }}{% endif %}{% if line.length_cm and line.width_cm %} · {{ line.length_cm }} × {{ line.width_cm }} cm{% elif line.requested_size %} · {{ line.requested_size }}{% endif %}</small></section><b>EGP {{ line.subtotal|floatformat:2 }}</b></div>{% endfor %}<div class="wf-checkout-total"><span>Estimated subtotal</span><strong>EGP {{ cart_total|floatformat:2 }}</strong></div><p>Submitting sends your order to the factory for review. The factory confirms final specifications, delivery charges and any adjusted quote.</p></aside>
+</section>
+{{ saved_addresses_data|json_script:"saved-addresses-data" }}
+{% endblock %}

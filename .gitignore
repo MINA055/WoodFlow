@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+staticfiles/
+
+# Uploaded product photos and private historical design files
+media/
+.env.*
+!.env.example
+*.log
+.DS_Store

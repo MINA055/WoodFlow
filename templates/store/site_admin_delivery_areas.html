@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Delivery areas | WoodFlow{% endblock %}
+{% block content %}
+<section class="wf-page-intro"><div class="container">
+  <a class="wf-back-link" href="{% url 'manager_dashboard' %}" data-language-en="← Back to administration" data-language-ar="→ العودة للإدارة">← Back to administration</a>
+  <span class="wf-kicker" data-language-en="DELIVERY SETTINGS" data-language-ar="إعدادات التوصيل">DELIVERY SETTINGS</span>
+  <h1 data-language-en="Delivery coverage & fees" data-language-ar="مناطق التوصيل والرسوم">Delivery coverage & fees</h1>
+  <p data-language-en="All listed areas are enabled for delivery by default. Mark only the areas your factory cannot serve, enter fees where required, then save all visible rows together." data-language-ar="كل المناطق مفعّل لها التوصيل افتراضيًا. علّم يدويًا على المناطق اللي المصنع مش بيخدمها، واكتب الرسوم المطلوبة، وبعدها احفظ كل الصفوف الظاهرة مرة واحدة.">All listed areas are enabled for delivery by default. Mark only the areas your factory cannot serve, enter fees where required, then save all visible rows together.</p>
+  <div class="wf-area-stats"><strong>{{ deliverable_count }} / {{ total_area_count }}</strong><small data-language-en="areas currently covered" data-language-ar="منطقة ضمن التغطية حاليًا">areas currently covered</small></div>
+</div></section>
+<section class="section container wf-delivery-admin">
+  <form method="get" class="wf-admin-filter">
+    <input class="form-control" name="q" value="{{ query }}" placeholder="Search area / governorate" data-language-en-placeholder="Search area / governorate" data-language-ar-placeholder="ابحث عن منطقة أو محافظة">
+    <select class="form-control" name="governorate"><option value="" data-language-en="All governorates" data-language-ar="كل المحافظات">{% if ui_language == 'ar' %}كل المحافظات{% else %}All governorates{% endif %}</option>
+      {% for gov in governorates %}<option value="{{ gov.pk }}" data-language-en="{{ gov.name_en }}" data-language-ar="{{ gov.name_ar }}" {% if selected_governorate == gov.pk|stringformat:'s' %}selected{% endif %}>{% if ui_language == 'ar' %}{{ gov.name_ar }}{% else %}{{ gov.name_en }}{% endif %}</option>{% endfor %}
+    </select><button class="wf-button wf-button-dark" type="submit" data-language-en="Filter" data-language-ar="تصفية">Filter</button>
+  </form>
+  <div class="panel">
+    <div class="panel-heading"><h2 data-language-en="Add a missing area" data-language-ar="إضافة منطقة غير موجودة">Add a missing area</h2></div>
+    <form method="post" class="wf-area-create-form">{% csrf_token %}<input type="hidden" name="action" value="add">
+      {% for field in create_form %}<div class="form-field">
+        <label for="{{ field.id_for_label }}">{% if field.name == 'governorate' %}<span data-language-en="Governorate" data-language-ar="المحافظة">Governorate</span>{% elif field.name == 'name_ar' %}<span data-language-en="Area name (Arabic)" data-language-ar="اسم المنطقة بالعربي">Area name (Arabic)</span>{% elif field.name == 'name_en' %}<span data-language-en="Area name (English)" data-language-ar="اسم المنطقة بالإنجليزي">Area name (English)</span>{% elif field.name == 'is_deliverable' %}<span data-language-en="We deliver to this area" data-language-ar="بنوصّل للمنطقة دي">We deliver to this area</span>{% elif field.name == 'delivery_fee' %}<span data-language-en="Delivery fee (optional)" data-language-ar="رسوم التوصيل (اختياري)">Delivery fee (optional)</span>{% else %}{{ field.label }}{% endif %}</label>
+        {% if field.name == 'governorate' %}<select name="{{ field.html_name }}" id="{{ field.id_for_label }}" class="form-control"><option value="" data-language-en="Choose a governorate" data-language-ar="اختر المحافظة">{% if ui_language == 'ar' %}اختر المحافظة{% else %}Choose a governorate{% endif %}</option>{% for gov in field.field.queryset %}<option value="{{ gov.pk }}" {% if field.value|stringformat:'s' == gov.pk|stringformat:'s' %}selected{% endif %}>{% if ui_language == 'ar' %}{{ gov.name_ar }}{% else %}{{ gov.name_en }}{% endif %}</option>{% endfor %}</select>
+        {% else %}{{ field }}{% endif %}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>{% endfor %}
+      <button class="wf-button wf-button-dark" type="submit" data-language-en="Add area" data-language-ar="إضافة المنطقة">Add area</button>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><h2 data-language-en="Delivery areas" data-language-ar="مناطق التوصيل">Delivery areas</h2><span>{{ total_area_count }} <span data-language-en="areas" data-language-ar="منطقة">areas</span></span></div>
+    <form id="bulk-delete-form" method="post" class="wf-bulk-area-actions" onsubmit="return confirm(document.documentElement.lang === 'ar' ? 'إزالة المناطق المحددة من اختيارات التوصيل الجديدة؟ ستظل محفوظة في الطلبات القديمة.' : 'Remove selected areas from new delivery selections? Historical orders will be preserved.');">{% csrf_token %}<input type="hidden" name="action" value="bulk_delete"><button class="wf-button wf-button-danger" type="submit" data-language-en="Remove selected areas" data-language-ar="حذف المناطق المحددة">Remove selected areas</button><small data-language-en="Select one or more rows. Historical orders and saved addresses will remain intact." data-language-ar="حدد منطقة أو أكثر. الطلبات والعناوين القديمة ستظل محفوظة كما هي.">Select one or more rows. Historical orders and saved addresses will remain intact.</small></form>
+    <form id="coverage-update-form" method="post">{% csrf_token %}<input type="hidden" name="action" value="bulk_update">
+      <div class="wf-area-table-wrap"><table class="wf-area-table">
+        <thead><tr><th><input type="checkbox" id="select-all-areas" form="bulk-delete-form" aria-label="Select all areas"></th><th data-language-en="Governorate" data-language-ar="المحافظة">Governorate</th><th data-language-en="Area" data-language-ar="المنطقة">Area</th><th data-language-en="Delivery coverage" data-language-ar="حالة التوصيل">Delivery coverage</th><th data-language-en="Fee (EGP)" data-language-ar="الرسوم (جنيه)">Fee (EGP)</th></tr></thead>
+        <tbody>{% for area in areas %}<tr>
+          <td><input class="area-select-checkbox" form="bulk-delete-form" type="checkbox" name="area_ids" value="{{ area.pk }}" aria-label="Select {{ area.name_en }}"><input type="hidden" name="area_ids" value="{{ area.pk }}"></td>
+          <td><span data-language-en="{{ area.governorate.name_en }}" data-language-ar="{{ area.governorate.name_ar }}">{% if ui_language == 'ar' %}{{ area.governorate.name_ar }}{% else %}{{ area.governorate.name_en }}{% endif %}</span></td>
+          <td><span data-language-en="{{ area.name_en }}" data-language-ar="{{ area.name_ar }}">{% if ui_language == 'ar' %}{{ area.name_ar }}{% else %}{{ area.name_en }}{% endif %}</span></td>
+          <td><div class="wf-area-coverage-choices">
+            <label><input form="coverage-update-form" type="radio" name="coverage_{{ area.pk }}" value="yes" {% if area.is_deliverable %}checked{% endif %}><span data-language-en="We deliver" data-language-ar="بنوصّل">We deliver</span></label>
+            <label><input form="coverage-update-form" type="radio" name="coverage_{{ area.pk }}" value="no" {% if not area.is_deliverable %}checked{% endif %}><span data-language-en="Outside coverage" data-language-ar="خارج نطاق التوصيل">Outside coverage</span></label>
+          </div></td>
+          <td><input form="coverage-update-form" class="form-control wf-area-fee" type="number" min="0" step="0.01" name="fee_{{ area.pk }}" value="{% if area.delivery_fee != None %}{{ area.delivery_fee }}{% endif %}" placeholder="Leave blank" data-language-en-placeholder="Leave blank" data-language-ar-placeholder="اتركها فارغة"></td>
+        </tr>{% empty %}<tr><td colspan="5" class="muted" data-language-en="No matching areas were found." data-language-ar="مفيش مناطق مطابقة لبحثك.">No matching areas were found.</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <div class="wf-coverage-save-bar"><span data-language-en="Changes apply to every visible row in the table." data-language-ar="التعديلات هتتطبق على كل المناطق الظاهرة في الجدول.">Changes apply to every visible row in the table.</span><button class="wf-button wf-button-dark" type="submit" data-language-en="Save all changes" data-language-ar="حفظ كل التغييرات">Save all changes <span>→</span></button></div>
+    </form>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var selectAll = document.getElementById('select-all-areas');
+  if (!selectAll) return;
+  var boxes = Array.from(document.querySelectorAll('.area-select-checkbox'));
+  selectAll.addEventListener('change', function () { boxes.forEach(function (box) { box.checked = selectAll.checked; }); });
+  boxes.forEach(function (box) { box.addEventListener('change', function () { selectAll.checked = boxes.length > 0 && boxes.every(function (item) { return item.checked; }); }); });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Accounts | WoodFlow{% endblock %}
+{% block content %}
+<section class="wf-admin-page-head"><div class="container"><a class="wf-back-link" href="{% url 'site_admin' %}" data-language-en="← Website administration" data-language-ar="← إدارة الموقع">← Website administration</a><span class="wf-kicker" data-language-en="ACCOUNT MANAGEMENT" data-language-ar="إدارة الحسابات">ACCOUNT MANAGEMENT</span><h1 data-language-en="Accounts & access levels" data-language-ar="الحسابات والصلاحيات">Accounts & access levels</h1><p data-language-en="WoodFlow has two full administrator seats only. Every other employee gets one limited workspace, while customers can only use the public store and their own account." data-language-ar="وود فلو فيه حسابين فقط بصلاحية إدارة كاملة. باقي الموظفين بياخدوا صلاحية محددة لمساحة عمل واحدة، والعملاء بيستخدموا المتجر وحساباتهم الشخصية فقط.">WoodFlow has two full administrator seats only. Every other employee gets one limited workspace, while customers can only use the public store and their own account.</p></div></section>
+<section class="section container wf-admin-two-col">
+  <form method="post" class="panel wf-admin-form" data-validation-form>
+    {% csrf_token %}
+    <div class="panel-heading"><h2 data-language-en="Create an account" data-language-ar="إنشاء حساب">Create an account</h2></div>
+    <div class="wf-admin-stats wf-admin-stats-compact"><article><span data-language-en="Full administrator seats" data-language-ar="حسابات الإدارة الكاملة">Full administrator seats</span><strong>{{ full_admin_count }} / {{ full_admin_limit }}</strong></article></div>
+    <p class="muted" data-language-en="Create the first administrator during setup. You can create one more full administrator here. Do not share those two accounts with employees." data-language-ar="أنشئ أول حساب مدير أثناء تثبيت النظام. تقدر تنشئ حساب مدير كامل واحد إضافي من هنا. ما تشاركش الحسابين دول مع الموظفين.">Create the first administrator during setup. You can create one more full administrator here. Do not share those two accounts with employees.</p>
+    {% if form.non_field_errors %}<div class="wf-form-error-summary">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="wf-admin-form-stack">
+      {% for field in form %}
+      <div class="form-field" {% if field.name == 'employee_role' %}data-employee-role-wrap{% endif %}>
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="wf-button wf-button-dark" data-language-en="Create account" data-language-ar="إنشاء الحساب">Create account <span>→</span></button>
+  </form>
+  <div class="panel">
+    <div class="panel-heading"><h2 data-language-en="Existing accounts" data-language-ar="الحسابات الموجودة">Existing accounts</h2><span>{{ accounts|length }} recent accounts</span></div>
+    <div class="wf-account-list">
+      {% for account in accounts %}
+      <article>
+        <div>
+          <strong>{{ account.username }}</strong>
+          <small>{{ account.email|default:'No email' }}{% if account.woodflow_profile.phone %} · {{ account.woodflow_profile.phone }}{% endif %}</small>
+          <span class="wf-admin-state {% if account.is_active %}is-on{% else %}is-off{% endif %}">
+            {% if account.is_superuser %}<b data-language-en="Admin" data-language-ar="مدير">Admin</b>
+            {% elif account.is_staff %}<b data-language-en="Employee" data-language-ar="موظف">Employee</b> · {% if account.woodflow_profile.staff_role == 'orders' %}<span data-language-en="Orders only" data-language-ar="الطلبات فقط">Orders only</span>{% elif account.woodflow_profile.staff_role == 'support' %}<span data-language-en="Support only" data-language-ar="الدعم فقط">Support only</span>{% elif account.woodflow_profile.staff_role == 'catalogue' %}<span data-language-en="Products only" data-language-ar="المنتجات فقط">Products only</span>{% else %}<span data-language-en="Limited access" data-language-ar="صلاحيات محدودة">Limited access</span>{% endif %}
+            {% else %}<span data-language-en="Customer" data-language-ar="عميل">Customer</span>{% endif %}
+            · {% if account.is_active %}<span data-language-en="Active" data-language-ar="نشط">Active</span>{% else %}<span data-language-en="Disabled" data-language-ar="موقوف">Disabled</span>{% endif %}
+          </span>
+        </div>
+        {% if account.is_staff and not account.is_superuser %}
+        <form method="post" action="{% url 'site_admin_account_role' account.pk %}" class="wf-account-role-form">{% csrf_token %}
+          <label class="visually-hidden" for="staff-role-{{ account.pk }}">Employee workspace</label>
+          <select class="form-control" name="staff_role" id="staff-role-{{ account.pk }}">
+            <option value="orders" {% if account.woodflow_profile.staff_role == 'orders' %}selected{% endif %}>Orders only</option>
+            <option value="support" {% if account.woodflow_profile.staff_role == 'support' %}selected{% endif %}>Support only</option>
+            <option value="catalogue" {% if account.woodflow_profile.staff_role == 'catalogue' %}selected{% endif %}>Products only</option>
+          </select>
+          <button class="wf-table-link" type="submit">Save access</button>
+        </form>
+        {% endif %}
+        {% if not account.is_superuser or account.pk == request.user.pk %}<a class="wf-table-link" href="{% url 'site_admin_account_edit' account.pk %}" data-language-en="Edit account" data-language-ar="تعديل الحساب">Edit account</a>{% endif %}
+        {% if not account.is_superuser %}<form method="post" action="{% url 'site_admin_account_toggle' account.pk %}">{% csrf_token %}<button class="wf-danger-link" type="submit">{% if account.is_active %}<span data-language-en="Disable" data-language-ar="إيقاف">Disable</span>{% else %}<span data-language-en="Enable" data-language-ar="تفعيل">Enable</span>{% endif %}</button></form>{% endif %}
+      </article>
+      {% empty %}<p class="muted">No accounts have been created yet.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const type = document.getElementById('id_account_type');
+  const roleWrap = document.querySelector('[data-employee-role-wrap]');
+  const role = document.getElementById('id_employee_role');
+  function syncRole() {
+    const visible = !!type && type.value === 'employee';
+    if (roleWrap) roleWrap.hidden = !visible;
+    if (role) role.required = visible;
+  }
+  if (type) type.addEventListener('change', syncRole);
+  syncRole();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Furniture Catalogue | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">WOODFLOW CATALOGUE</span><h1>Furniture collection</h1><p>Browse ready-made products or request available custom sizes and finishes.</p></div></section>
+<section class="section container"><form class="filter-bar" method="get"><input type="search" name="q" value="{{ query }}" placeholder="Search furniture, color or product..." aria-label="Search furniture"><select name="category" aria-label="Filter category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.slug }}" {% if active_category == category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select><button class="button button-dark" type="submit">Search</button></form><div class="product-grid">{% for product in products %}{% include 'store/product_card.html' with product=product %}{% empty %}<div class="empty-state"><h3>No matching products</h3><p>Try a different search or category. Add products through the staff admin.</p></div>{% endfor %}</div></section>
+{% endblock %}

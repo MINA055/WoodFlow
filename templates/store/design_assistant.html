@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% block title %}Find My Style | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero assistant-hero">
+  <div class="container">
+    <span class="eyebrow">WOODFLOW · FIND YOUR STYLE</span>
+    <h1>Discover furniture that fits your space and taste.</h1>
+    <p>Choose the details that matter to you. We’ll show products from the factory catalogue and ideas that fit your preferences.</p>
+  </div>
+</section>
+
+<section class="section container design-studio-layout customer-design-layout">
+  <form method="post" class="form-panel design-idea-form preferences-form" data-dimension-form>
+    {% csrf_token %}<input type="hidden" name="action" value="search">
+    <div class="design-form-heading"><span class="eyebrow">STEP 1 · YOUR PREFERENCES</span><h2>What are you looking for?</h2><p class="muted">All preferences are optional. Start with the details you know.</p></div>
+
+    {% if form.errors %}
+      <div class="notice error design-form-errors" role="alert">
+        <strong>Please check these details before continuing:</strong>
+        <ul>
+          {% for field in form %}{% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}{% endfor %}
+          {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="preference-grid dynamic-design-questions">
+      {% for question in design_questions %}
+        {% if question.mapping == 'furniture_type' %}
+          <div class="form-field preference-wide dynamic-design-question">
+            <label for="{{ form.furniture_type.id_for_label }}">{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {{ form.furniture_type }}
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% else %}<small>Choose a furniture type to load its size options.</small>{% endif %}
+            {% for error in form.furniture_type.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% elif question.mapping == 'style' %}
+          <div class="form-field dynamic-design-question">
+            <label for="{{ form.style.id_for_label }}">{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {{ form.style }}
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% endif %}
+            {% for error in form.style.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% elif question.mapping == 'color' %}
+          <div class="form-field dynamic-design-question">
+            <label for="{{ form.color.id_for_label }}">{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {{ form.color }}
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% endif %}
+            {% for error in form.color.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% elif question.mapping == 'wood_type' %}
+          <div class="form-field preference-wide dynamic-design-question">
+            <label for="{{ form.wood_type.id_for_label }}">{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {{ form.wood_type }}
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% else %}<small>The factory will confirm the material available for your chosen product.</small>{% endif %}
+            {% for error in form.wood_type.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% elif question.mapping == 'budget_range' %}
+          <div class="form-field dynamic-design-question">
+            <label for="{{ form.budget_range.id_for_label }}">{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {{ form.budget_range }}
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% endif %}
+            {% for error in form.budget_range.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+          <div class="form-field" id="custom-budget-field" hidden>
+            <label for="{{ form.custom_budget.id_for_label }}">{{ form.custom_budget.label }}</label>
+            {{ form.custom_budget }}
+            {% for error in form.custom_budget.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% elif question.mapping == 'dimension_mode' %}
+          <div class="form-field preference-wide dynamic-design-question">
+            <label for="{{ form.dimension_mode.id_for_label }}">{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {{ form.dimension_mode }}
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% else %}<small>Choose a furniture type to see common sizes, or select custom dimensions.</small>{% endif %}
+            {% for error in form.dimension_mode.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+          <div class="form-field preference-wide" data-size-preset-panel {% if form.dimension_mode.value == 'custom' %}hidden{% endif %}>
+            <label for="{{ form.standard_size.id_for_label }}">{{ form.standard_size.label }}</label>
+            {{ form.standard_size }}
+            <small>Choose your furniture type first. The factory confirms final measurements before production.</small>
+            {% for error in form.standard_size.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+          <div class="custom-dimensions-panel preference-wide" data-size-custom-panel {% if form.dimension_mode.value != 'custom' %}hidden{% endif %}>
+            <div class="dimension-input-grid">
+              <div class="form-field dimension-field">
+                <label for="{{ form.length_cm.id_for_label }}">{{ form.length_cm.label }}</label>
+                <div class="dimension-stepper"><button type="button" class="dimension-step" data-step="-1" data-target="{{ form.length_cm.id_for_label }}" aria-label="Decrease length">−</button>{{ form.length_cm }}<button type="button" class="dimension-step" data-step="1" data-target="{{ form.length_cm.id_for_label }}" aria-label="Increase length">+</button></div>
+                {% for error in form.length_cm.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              </div>
+              <div class="form-field dimension-field">
+                <label for="{{ form.width_cm.id_for_label }}">{{ form.width_cm.label }}</label>
+                <div class="dimension-stepper"><button type="button" class="dimension-step" data-step="-1" data-target="{{ form.width_cm.id_for_label }}" aria-label="Decrease width">−</button>{{ form.width_cm }}<button type="button" class="dimension-step" data-step="1" data-target="{{ form.width_cm.id_for_label }}" aria-label="Increase width">+</button></div>
+                {% for error in form.width_cm.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+              </div>
+            </div>
+            <div class="measurement-preview"><span>Selected custom size</span><strong data-size-preview>— × — cm</strong></div>
+            <p class="dimension-help">Use the + and − buttons to adjust each measurement by 1 cm, or type a number directly.</p>
+          </div>
+        {% elif question.mapping == 'description' %}
+          <div class="form-field preference-wide dynamic-design-question">
+            <label for="{{ form.description.id_for_label }}">{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {{ form.description }}
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% endif %}
+            {% for error in form.description.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% elif question.mapping == 'custom' %}
+          <div class="form-field preference-wide dynamic-design-question">
+            <label>{{ question.display_question_text|default:question.question_text }}{% if question.is_required %} *{% endif %}</label>
+            {% if question.display_help_text|default:question.help_text %}<small>{{ question.display_help_text|default:question.help_text }}</small>{% endif %}
+            {% if question.question_type == 'single' and question.options.all %}
+              <div class="design-option-cards">
+                {% for option in question.options.all %}{% if option.is_active %}
+                  <label class="design-option-card">
+                    <input type="radio" name="extra_{{ question.field_key }}" value="{{ option.value }}" {% if question.current_value == option.value %}checked{% endif %} {% if question.is_required %}required{% endif %}>
+                    {% if option.image %}<img src="{{ option.image.url }}" alt="{{ option.display_label|default:option.label }}">{% elif option.image_url %}<img src="{{ option.image_url }}" alt="{{ option.display_label|default:option.label }}">{% endif %}
+                    <span>{{ option.display_label|default:option.label }}</span>
+                  </label>
+                {% endif %}{% endfor %}
+              </div>
+            {% elif question.question_type == 'multiple' and question.options.all %}
+              <div class="design-option-cards">
+                {% for option in question.options.all %}{% if option.is_active %}
+                  <label class="design-option-card">
+                    <input type="checkbox" name="extra_{{ question.field_key }}" value="{{ option.value }}" {% if option.value in question.current_value %}checked{% endif %}>
+                    {% if option.image %}<img src="{{ option.image.url }}" alt="{{ option.display_label|default:option.label }}">{% elif option.image_url %}<img src="{{ option.image_url }}" alt="{{ option.display_label|default:option.label }}">{% endif %}
+                    <span>{{ option.display_label|default:option.label }}</span>
+                  </label>
+                {% endif %}{% endfor %}
+              </div>
+            {% elif question.question_type == 'number' %}
+              <input class="form-control" type="number" name="extra_{{ question.field_key }}" value="{{ question.current_value }}" {% if question.is_required %}required{% endif %}>
+            {% else %}
+              <input class="form-control" type="text" name="extra_{{ question.field_key }}" maxlength="1200" value="{{ question.current_value }}" {% if question.is_required %}required{% endif %}>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <p class="muted design-submit-hint">After you continue, we will compare your preferences with real furniture options and visual suggestions available from the factory.</p>
+    <button class="button button-dark full-button" type="submit">Find products and looks for me ↗</button>
+  </form>
+
+  <aside class="design-guidance-card">
+    <div class="design-guidance-mark" aria-hidden="true">✦</div>
+    <span class="eyebrow">MADE AROUND YOUR TASTE</span>
+    <h2>A little inspiration goes a long way.</h2>
+    <div class="design-guidance-item"><span class="design-guidance-icon" aria-hidden="true">⌕</span><div><strong>Suggestions from the catalogue</strong><p>Discover products that fit your style, colour, material and budget.</p></div></div>
+    <div class="design-guidance-item"><span class="design-guidance-icon" aria-hidden="true">↔</span><div><strong>Standard or custom sizing</strong><p>Choose a listed size or share the length and width you have in mind.</p></div></div>
+    <div class="design-guidance-item"><span class="design-guidance-icon" aria-hidden="true">✓</span><div><strong>Details confirmed before making</strong><p>The factory confirms availability, final measurements and price before an order moves ahead.</p></div></div>
+  </aside>
+</section>
+{{ size_options_by_category|json_script:"design-size-options" }}
+
+{% if submitted %}
+<section class="section container recommendations design-results">
+  <div class="section-heading"><div><span class="eyebrow">YOUR MATCHES</span><h2>{% if has_exact_matches %}Products close to your idea{% else %}Matching products{% endif %}</h2><p class="muted">{% if has_exact_matches %}These are real catalogue products matching your choices; final availability and specifications remain subject to factory confirmation.{% else %}No exact catalogue product has been found. You can still explore visual ideas or send a custom brief to the factory.{% endif %}</p></div><a class="text-link" href="{% url 'product_list' %}">Browse full catalogue →</a></div>
+  <div class="product-grid">
+    {% for result in recommendations %}<div class="recommendation-card">{% include 'store/product_card.html' with product=result.product %}<div class="recommendation-reasons"><strong>Why it may suit you</strong>{% for reason in result.reasons %}{{ reason }}{% if not forloop.last %} · {% endif %}{% endfor %}</div></div>
+    {% empty %}<div class="empty-state"><h3>{% if catalogue_has_products %}No close match in the catalogue yet{% else %}The catalogue is being prepared{% endif %}</h3><p>{% if catalogue_has_products %}Try adjusting your preferences or send the factory a custom brief.{% else %}The factory team can still review your preferences and advise about possible products.{% endif %}</p></div>{% endfor %}
+  </div>
+</section>
+
+<section class="section container design-library-matches" id="design-library-matches">
+  <div class="section-heading"><div><span class="eyebrow">IDEAS THAT MATCH YOUR TASTE</span><h2>Explore looks that match your choices</h2><p class="muted">A selection of looks ranked by your preferred furniture type, style, colour and materials.</p></div><a class="text-link" href="{% url 'design_library' %}">Explore more inspiration →</a></div>
+  {% if design_request %}
+    <form method="post" class="custom-design-submit-form design-library-request-form">
+      {% csrf_token %}<input type="hidden" name="action" value="submit_custom">
+      {% if custom_request_already_submitted %}
+        <div class="customer-saved-idea custom-request-sent"><div class="customer-saved-check" aria-hidden="true">✓</div><h3>Your custom design request was sent to the factory</h3><p class="muted">You can follow the review and see the quote once the factory has checked the dimensions and materials.</p><a class="button button-outline-dark" href="{% url 'my_custom_designs' %}">Track custom request →</a></div>
+      {% else %}
+        {% if library_matches %}
+          <div class="design-library-match-grid">
+            {% for image in library_matches %}
+              <label class="design-library-match-card">
+                <input type="radio" name="selected_library_image_id" value="{{ image.pk }}" {% if forloop.first %}checked{% endif %}>
+                {% if image.display_image %}<img src="{{ image.display_image }}" alt="{{ image.display_title }}" loading="lazy">{% endif %}
+                <span class="design-library-match-title">{{ image.display_title }}</span>
+                {% if image.display_description %}<small>{{ image.display_description }}</small>{% elif image.description %}<small>{{ image.description }}</small>{% endif %}
+                <span class="muted">{{ image.category.name|default:image.product_type }} · {{ image.style }} · {{ image.color_tags }} · {{ image.material_tags }}</span>
+              </label>
+            {% endfor %}
+          </div>
+          <p class="design-disclaimer">Reference photos show inspiration only. The factory must confirm feasibility, available materials, measurements and final price.</p>
+        {% else %}
+          <div class="empty-state"><h3>No matching photo is available yet</h3><p>We do not have a close visual match for every choice yet. Your preferences are saved, and you can still send the factory a custom review request.</p></div>
+        {% endif %}
+        <div class="custom-quote-submit-bar"><div><strong>Ask the factory to review your design brief</strong><p class="muted">No final price is fixed here. The factory will review feasibility and send a quote if it can fulfil the request.</p></div><button class="button button-dark" type="submit">Send brief to factory →</button></div>
+      {% endif %}
+    </form>
+  {% else %}
+    <div class="empty-state"><h3>Choose your preferences to see matching ideas</h3><p>WoodFlow will analyse your choices and suggest relevant furniture looks.</p></div>
+  {% endif %}
+</section>
+{% endif %}
+
+<script>
+(function () {
+  const formErrorSummary = document.querySelector('.design-form-errors');
+  if (formErrorSummary) {
+    formErrorSummary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  const budgetSelect = document.getElementById('id_budget_range');
+  const customBudget = document.getElementById('custom-budget-field');
+  if (budgetSelect && customBudget) {
+    const updateBudget = () => { customBudget.hidden = budgetSelect.value !== 'custom'; };
+    budgetSelect.addEventListener('change', updateBudget);
+    updateBudget();
+  }
+
+  const categorySelect = document.querySelector('[data-furniture-category]');
+  const sizeSelect = document.querySelector('[data-standard-size-select]');
+  const sizeData = document.getElementById('design-size-options');
+  if (categorySelect && sizeSelect && sizeData) {
+    let optionsByCategory = {};
+    try { optionsByCategory = JSON.parse(sizeData.textContent || '{}'); } catch (_error) { optionsByCategory = {}; }
+    const updateStandardSizes = () => {
+      const selected = sizeSelect.value;
+      const options = optionsByCategory[String(categorySelect.value)] || [];
+      const arabic = document.documentElement.lang === 'ar';
+      const placeholder = !categorySelect.value
+        ? (arabic ? 'اختر نوع الأثاث أولًا' : 'Choose a furniture type first')
+        : (options.length
+          ? (arabic ? 'اختر مقاسًا قياسيًا' : 'Choose a standard size')
+          : (arabic ? 'لا توجد مقاسات قياسية — اختر مقاسًا خاصًا' : 'No standard sizes — choose custom dimensions'));
+      sizeSelect.replaceChildren(new Option(placeholder, ''));
+      options.forEach((size) => sizeSelect.add(new Option(size, size)));
+      if (options.includes(selected)) sizeSelect.value = selected;
+    };
+    categorySelect.addEventListener('change', updateStandardSizes);
+    updateStandardSizes();
+  }
+
+
+})();
+</script>
+{% endblock %}

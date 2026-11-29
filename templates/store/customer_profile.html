@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}My profile & settings | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">MY ACCOUNT</span><h1>Profile &amp; settings</h1><p>Manage your personal details, delivery addresses and preferred payment options in one private place.</p></div></section>
+<section class="section container customer-profile-layout">
+  <section class="profile-card">
+    <div class="profile-card-heading"><div><h2>Personal details</h2><p>Update the details linked to your account.</p></div><span class="profile-icon" aria-hidden="true">♙</span></div>
+    <p class="muted small">Username: <strong>{{ user.get_username }}</strong> <span class="muted">(used to sign in)</span></p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="save_profile">
+      <div class="profile-fields-grid">
+        {% for field in profile_form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+      </div>
+      <button class="button button-dark full-button" type="submit">Save profile</button>
+    </form>
+    <div class="profile-form-divider"><h3>Security</h3><p>Keep your account private. Use a unique password and sign out on shared devices.</p><a class="button button-outline-dark" href="{% url 'password_change' %}">Change password ↗</a></div>
+  </section>
+
+  <section class="profile-card">
+    <div class="profile-card-heading"><div><h2>Saved addresses</h2><p>Pick a saved address during checkout instead of typing it again.</p></div><span class="profile-icon" aria-hidden="true">⌖</span></div>
+    {% for address in addresses %}
+      <article class="profile-record">
+        <div class="profile-record-top"><div><div class="profile-record-title"><strong>{{ address.label }}</strong>{% if address.is_default %}<span class="default-tag">DEFAULT</span>{% endif %}</div><p>{{ address.recipient_name }} · {{ address.phone }}{% if address.alternative_phone %} · {{ address.alternative_phone }}{% endif %}<br>{% if address.governorate %}{{ address.governorate.name_ar }} / {{ address.governorate.name_en }}{% endif %}{% if address.district %}, {{ address.district.name_ar }} / {{ address.district.name_en }}{% endif %}, {{ address.street_address }}{% if address.building_number %}, Building {{ address.building_number }}{% endif %}{% if address.floor_number %}, Floor {{ address.floor_number }}{% endif %}{% if address.apartment_number %}, Apartment {{ address.apartment_number }}{% endif %}{% if address.delivery_instructions %}<br>{{ address.delivery_instructions }}{% endif %}</p></div></div>
+        <div class="profile-record-actions">
+          <a class="button button-outline-dark" href="?edit_address={{ address.pk }}">Edit</a>
+          {% if not address.is_default %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="default_address"><input type="hidden" name="address_id" value="{{ address.pk }}"><button class="button button-outline-dark" type="submit">Make default</button></form>{% endif %}
+          <form method="post" onsubmit="return confirm('Remove this saved address?');">{% csrf_token %}<input type="hidden" name="action" value="delete_address"><input type="hidden" name="address_id" value="{{ address.pk }}"><button class="button button-outline-dark" type="submit">Remove</button></form>
+        </div>
+      </article>
+    {% empty %}<div class="profile-empty">No saved addresses yet. Add your home or work address below so checkout is faster next time.</div>{% endfor %}
+    <div class="profile-form-divider"><h3>{% if editing_address %}Edit saved address{% else %}Add an address{% endif %}</h3><p>Save a complete delivery address with a convenient label.</p></div>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="save_address">{% if editing_address %}<input type="hidden" name="address_id" value="{{ editing_address.pk }}">{% endif %}
+      <div class="profile-inline-form">
+        {% for field in address_form %}
+          <div class="form-field{% if field.name == 'delivery_instructions' or field.name == 'street_address' %} profile-field-wide{% endif %}">
+            {% if field.field.widget.input_type == 'hidden' %}{{ field }}{% elif field.field.widget.input_type == 'checkbox' %}<label class="profile-checkbox">{{ field }}<span>{{ field.label }}</span></label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{% endif %}
+            {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% endfor %}
+        <button class="button button-dark full-button" type="submit">{% if editing_address %}Save address changes{% else %}Save address{% endif %}</button>
+        {% if editing_address %}<a class="button button-outline-dark full-button" href="{% url 'customer_profile' %}">Cancel editing</a>{% endif %}
+      </div>
+    </form>
+  </section>
+
+  <section class="profile-card profile-card-wide">
+    <div class="profile-card-heading"><div><h2>Payment preferences</h2><p>Save the options you use so they are ready at checkout.</p></div><span class="profile-icon" aria-hidden="true">▤</span></div>
+    {% for method in payment_methods %}
+      <article class="profile-record">
+        <div class="profile-record-top"><div><div class="profile-record-title"><strong>{{ method.nickname|default:method.get_method_display }}</strong>{% if method.is_default %}<span class="default-tag">DEFAULT</span>{% endif %}</div><p>{% if method.method == 'card' %}Visa / bank card preference. Card payments require a connected payment provider before a transaction can be completed.{% else %}Cash payment preference for collection or delivery confirmation.{% endif %}</p></div></div>
+        <div class="profile-record-actions">
+          {% if not method.is_default %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="default_payment"><input type="hidden" name="payment_id" value="{{ method.pk }}"><button class="button button-outline-dark" type="submit">Make default</button></form>{% endif %}
+          <form method="post" onsubmit="return confirm('Remove this saved payment preference?');">{% csrf_token %}<input type="hidden" name="action" value="delete_payment"><input type="hidden" name="payment_id" value="{{ method.pk }}"><button class="button button-outline-dark" type="submit">Remove</button></form>
+        </div>
+      </article>
+    {% empty %}<div class="profile-empty">No saved payment preferences yet. Add Cash or Visa / bank card below. No card details are stored here.</div>{% endfor %}
+    <div class="profile-form-divider"><h3>Add a payment preference</h3><p>Only the payment type and display label are saved; sensitive payment data is never requested.</p></div>
+    <form method="post" class="profile-inline-form">{% csrf_token %}<input type="hidden" name="action" value="save_payment">
+      {% for field in payment_form %}<div class="form-field">{% if field.field.widget.input_type == 'checkbox' %}<label class="profile-checkbox">{{ field }}<span>{{ field.label }}</span></label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+      <button class="button button-dark full-button" type="submit">Save payment preference</button>
+    </form>
+    <div class="profile-warning">Card transactions are not processed until the factory connects a secure payment provider. Never enter card numbers or security codes on this page.</div>
+  </section>
+</section>
+{% endblock %}

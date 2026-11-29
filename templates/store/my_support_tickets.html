@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}My Support Requests | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">MY ACCOUNT</span><h1>My support requests</h1><p>Keep your reference number to follow up with the factory.</p></div></section>
+<section class="section container"><div class="support-ticket-list">{% for ticket in tickets %}<article class="support-ticket-card"><div><div class="support-ticket-top"><span class="support-status status-{{ ticket.status }}">{{ ticket.get_status_display }}</span><strong>{{ ticket.ticket_number }} · {{ ticket.subject }}</strong></div><p>{{ ticket.description|truncatechars:220 }}</p><small>Created {{ ticket.created_at|date:'Y-m-d H:i' }}{% if ticket.order %} · Order {{ ticket.order.order_number }}{% endif %}</small></div></article>{% empty %}<div class="profile-empty">You do not have any support requests yet. Open the WoodFlow chat assistant to contact the factory.</div>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Staff Portal Login | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero staff-hero"><div class="container"><span class="eyebrow">PRIVATE FACTORY WORKSPACE</span><h1>Staff sign-in.</h1><p>This portal is only for authorized factory employees and the system owner.</p></div></section>
+<section class="section container account-wrap"><form method="post" class="form-panel account-form staff-account-form">{% csrf_token %}{% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}<span class="portal-form-kicker">EMPLOYEE / OWNER ACCESS</span><h2>Enter the factory workspace</h2><p class="muted">Use the staff username and password assigned to you. Customer accounts cannot sign in here.</p>{% if form.non_field_errors %}<div class="account-errors">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button class="button button-dark full-button" type="submit">Sign in to staff portal</button></form></section>
+{% endblock %}

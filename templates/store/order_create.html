@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing_order %}Edit Order | WoodFlow{% else %}Request Order | WoodFlow{% endif %}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">{% if editing_order %}EDIT ORDER · {{ editing_order.order_number }}{% else %}ORDER REQUEST{% endif %}</span><h1>{% if editing_order %}Update your order{% else %}Request your furniture{% endif %}</h1><p>{% if editing_order %}You can change the order while it is waiting for factory review. Editing closes once staff confirms or starts processing it.{% else %}Your request is saved under your account. You can edit it later from My Orders until the factory reviews it.{% endif %}</p></div></section>
+<section class="section container order-layout">
+  <aside class="order-summary">
+    <div class="summary-visual">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% elif product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<div class="product-placeholder"><span>WF</span><small>{{ product.category.name }}</small></div>{% endif %}</div>
+    <h2>{{ product.name }}</h2><p>{% if product.style_list %}{{ product.style_list|join:", " }}{% endif %} · {{ product.wood_list|join:", " }}</p>
+    <p class="muted small">Available colors: {% if product.color_list %}{{ product.color_list|join:", " }}{% else %}Confirm with factory{% endif %}<br>Available materials: {{ product.wood_list|join:", " }}</p>
+    <div class="summary-price">EGP {{ product.price|floatformat:0 }} <small>price per item</small></div>
+    {% if editing_order %}<div class="edit-window-note"><strong>Order is still editable</strong><span>Once staff changes the status, this form will close.</span></div>{% endif %}
+  </aside>
+  <form method="post" class="form-panel order-request-form" data-dimension-form>{% csrf_token %}
+    <h2>{% if editing_order %}Edit order details{% else %}Customer details{% endif %}</h2>
+    <p class="muted"><span>Signed in as</span> {{ user.get_username }}. <span>Fields marked with * are required.</span></p>
+    {% if form.non_field_errors %}<div class="account-errors">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+    <div class="saved-address-shortcut">
+      {% include 'store/_form_field.html' with field=form.saved_address %}
+      <small>Choose a saved address to fill in the delivery details. Change any field below to customize this order.</small>
+      <small data-address-load-note aria-live="polite"></small>
+    </div>
+    {% include 'store/_form_field.html' with field=form.customer_name %}
+    <div class="order-fields-grid">
+      {% include 'store/_form_field.html' with field=form.phone %}
+      {% include 'store/_form_field.html' with field=form.alternative_phone %}
+      {% include 'store/_form_field.html' with field=form.email %}
+      {% include 'store/_form_field.html' with field=form.governorate %}
+      {% include 'store/_form_field.html' with field=form.district %}
+      {% include 'store/_form_field.html' with field=form.building_number %}
+      {% include 'store/_form_field.html' with field=form.floor_number %}
+      {% include 'store/_form_field.html' with field=form.apartment_number %}
+    </div>
+    {% include 'store/_form_field.html' with field=form.address %}
+    {% include 'store/_form_field.html' with field=form.delivery_instructions %}
+    {{ form.delivery_area }}{{ form.delivery_city }}
+    <label class="save-address-checkbox">{{ form.save_address_book }} <span>{{ form.save_address_book.label }}</span></label>
+    <div class="form-field" data-address-label-panel hidden>
+      <label for="{{ form.address_label.id_for_label }}">{{ form.address_label.label }}</label>{{ form.address_label }}
+      {% for error in form.address_label.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+    </div>
+    <div class="form-section-divider"><span>Product options</span></div>
+    <div class="order-fields-grid">
+      {% include 'store/_form_field.html' with field=form.quantity %}
+      {% include 'store/_form_field.html' with field=form.requested_style %}
+      {% include 'store/_form_field.html' with field=form.requested_color %}
+      {% include 'store/_form_field.html' with field=form.requested_wood_type %}
+    </div>
+    <div class="size-selector-heading"><div><span class="eyebrow">SIZING</span><h3>Choose your dimensions</h3><p>Use a standard size as a starting point, or set a custom length and width precisely in centimetres.</p></div><span class="measurement-unit">CM</span></div>
+    <div class="form-field">
+      <label for="{{ form.dimension_mode.id_for_label }}">{{ form.dimension_mode.label }} *</label>{{ form.dimension_mode }}
+      {% for error in form.dimension_mode.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+    </div>
+    <div class="form-field" data-size-preset-panel>
+      <label for="{{ form.standard_size.id_for_label }}">{{ form.standard_size.label }} *</label>{{ form.standard_size }}
+      <small>Standard presets can be adjusted by the factory in product administration.</small>
+      {% for error in form.standard_size.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+    </div>
+    <div class="custom-dimensions-panel" data-size-custom-panel hidden>
+      <div class="dimension-input-grid">
+        <div class="form-field dimension-field">
+          <label for="{{ form.length_cm.id_for_label }}">{{ form.length_cm.label }} *</label>
+          <div class="dimension-stepper"><button type="button" class="dimension-step" data-step="-1" data-target="{{ form.length_cm.id_for_label }}" aria-label="Decrease length">−</button>{{ form.length_cm }}<button type="button" class="dimension-step" data-step="1" data-target="{{ form.length_cm.id_for_label }}" aria-label="Increase length">+</button></div>
+          {% for error in form.length_cm.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <div class="form-field dimension-field">
+          <label for="{{ form.width_cm.id_for_label }}">{{ form.width_cm.label }} *</label>
+          <div class="dimension-stepper"><button type="button" class="dimension-step" data-step="-1" data-target="{{ form.width_cm.id_for_label }}" aria-label="Decrease width">−</button>{{ form.width_cm }}<button type="button" class="dimension-step" data-step="1" data-target="{{ form.width_cm.id_for_label }}" aria-label="Increase width">+</button></div>
+          {% for error in form.width_cm.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+      </div>
+      <div class="measurement-preview"><span>Selected custom size</span><strong data-size-preview>— × — cm</strong></div>
+    </div>
+    <p class="dimension-help">The + / − controls change each measurement by exactly 1 cm. You can also type a number directly. Final feasibility and price for custom dimensions are confirmed by the factory.</p>
+    {% include 'store/_form_field.html' with field=form.customization_notes %}
+    {% include 'store/_form_field.html' with field=form.payment_method %}
+    {% if form.fields.payment_method.choices|length == 1 %}<small class="muted">Only your saved payment preference is enabled. Manage choices in My profile &amp; settings.</small>{% endif %}
+    <p class="muted">Choose Cash or Visa / bank card. A card payment can only be completed after the factory connects a secure payment provider.</p>
+    <button class="button button-dark full-button" type="submit">{% if editing_order %}Save order changes →{% else %}Submit order request →{% endif %}</button>
+    {% if editing_order %}<a class="button button-outline-dark full-button" href="{% url 'order_detail' editing_order.pk %}">Cancel and return to order</a>{% endif %}
+  </form>
+</section>
+{{ saved_addresses_data|json_script:"saved-addresses-data" }}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}{% if product %}Edit product{% else %}Add product{% endif %} | WoodFlow{% endblock %}
+{% block content %}
+<section class="wf-admin-page-head"><div class="container"><a class="wf-back-link" href="{% url 'site_admin_products' %}" data-language-en="← Back to products" data-language-ar="← العودة للمنتجات">← Back to products</a><span class="wf-kicker" data-language-en="CATALOGUE MANAGEMENT" data-language-ar="إدارة الكتالوج">CATALOGUE MANAGEMENT</span><h1>{% if product %}<span data-language-en="Edit product" data-language-ar="تعديل المنتج">Edit product</span>{% else %}<span data-language-en="Add a new product" data-language-ar="إضافة منتج جديد">Add a new product</span>{% endif %}</h1><p data-language-en="Enter the actual options provided by your factory. Add each available colour, material and standard size as an individual option. Leave an option list empty when it is not offered." data-language-ar="اكتب الاختيارات التي يوفرها المصنع فعلًا. أضف كل لون وخامة ومقاس متاح كاختيار منفصل. اترك القائمة فارغة لو المنتج لا يوفر الاختيار ده.">Enter the actual options provided by your factory. Add each available colour, material and standard size as an individual option. Leave an option list empty when it is not offered.</p></div></section>
+<section class="section container wf-admin-form-wrap"><form method="post" enctype="multipart/form-data" class="panel wf-admin-form" data-validation-form>{% csrf_token %}{% if form.non_field_errors %}<div class="wf-form-error-summary">{{ form.non_field_errors }}</div>{% endif %}<div class="wf-admin-form-grid">
+{% for field in form %}
+  {% if field.name == 'style' or field.name == 'available_colors' or field.name == 'available_wood_types' or field.name == 'standard_sizes' %}
+  <div class="form-field wf-admin-wide wf-chip-editor" data-chip-editor data-chip-name="{{ field.name }}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}<div class="wf-chip-add-row"><input type="text" class="form-control" data-chip-input placeholder="{% if field.name == 'style' %}Type a style, e.g. Modern{% elif field.name == 'available_colors' %}Type a colour, e.g. Natural Oak{% elif field.name == 'available_wood_types' %}Type a material, e.g. Beech{% else %}Type a size, e.g. 120 × 80 cm{% endif %}" data-language-en-placeholder="{% if field.name == 'style' %}Type a style, e.g. Modern{% elif field.name == 'available_colors' %}Type a colour, e.g. Natural Oak{% elif field.name == 'available_wood_types' %}Type a material, e.g. Beech{% else %}Type a size, e.g. 120 × 80 cm{% endif %}" data-language-ar-placeholder="{% if field.name == 'style' %}اكتب ستايل، مثال: مودرن{% elif field.name == 'available_colors' %}اكتب لونًا، مثال: بلوط طبيعي{% elif field.name == 'available_wood_types' %}اكتب خامة، مثال: زان{% else %}اكتب مقاسًا، مثال: 120 × 80 سم{% endif %}"><button type="button" class="wf-button wf-button-outline" data-chip-add><span data-language-en="Add option" data-language-ar="إضافة اختيار">Add option</span> ＋</button></div><div class="wf-chip-list" data-chip-list aria-live="polite"></div>{% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}<small class="muted" data-language-en="Type an option and press Add. Remove any option with ×. Styles, colours, materials and sizes are shown as customer choices." data-language-ar="اكتب الاختيار واضغط إضافة. تقدر تحذف أي اختيار بعلامة ×. الستايلات والألوان والخامات والمقاسات هتظهر كاختيارات للعميل.">Type an option and press Add. Remove any option with ×. The saved list is used in the customer product form.</small></div>
+  {% else %}
+  <div class="form-field {% if field.name == 'description' %}wf-admin-wide{% endif %}"><label for="{{ field.id_for_label }}">{% if field.name == 'stock_quantity' %}<span data-language-en="Available stock (units)" data-language-ar="الكمية المتاحة في المخزن">Available stock (units)</span>{% else %}{{ field.label }}{% endif %}</label>{{ field }}{% if field.name == 'stock_quantity' %}<small class="muted" data-language-en="Enter the number of finished pieces physically available. Every new order reserves its quantity automatically. Enter 0 when sold out." data-language-ar="اكتب عدد القطع الجاهزة الموجودة فعليًا في المخزن. كل طلب جديد بيحجز كميته تلقائيًا. اكتب 0 لو المنتج خلص.">Enter the number of finished pieces physically available. Every new order reserves its quantity automatically. Enter 0 when sold out.</small>{% elif field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  {% endif %}
+{% endfor %}
+</div><div class="wf-admin-form-actions"><button class="wf-button wf-button-dark" type="submit" data-language-en="Save product" data-language-ar="حفظ المنتج">Save product <span>→</span></button><a class="wf-text-button" href="{% url 'site_admin_products' %}" data-language-en="Cancel" data-language-ar="إلغاء">Cancel</a></div></form></section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-chip-editor]').forEach(function (editor) {
+    const storage = editor.querySelector('textarea, input[name]');
+    const input = editor.querySelector('[data-chip-input]');
+    const add = editor.querySelector('[data-chip-add]');
+    const list = editor.querySelector('[data-chip-list]');
+    if (!storage || !input || !add || !list) return;
+    let values = (storage.value || '').split(',').map(v => v.trim()).filter(Boolean);
+    function sync() { storage.value = values.join(', '); }
+    function render() {
+      list.replaceChildren();
+      values.forEach(function (value, index) {
+        const chip = document.createElement('span'); chip.className = 'wf-option-chip wf-editable-option';
+        const label = document.createElement('span'); label.textContent = value;
+        const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Remove ' + value);
+        remove.addEventListener('click', function () { values.splice(index, 1); sync(); render(); });
+        chip.append(label, remove); list.appendChild(chip);
+      });
+      sync();
+    }
+    function addValue() {
+      const entered = input.value.split(',').map(v => v.trim()).filter(Boolean);
+      entered.forEach(function (value) {
+        if (!values.some(existing => existing.toLocaleLowerCase() === value.toLocaleLowerCase())) values.push(value);
+      });
+      input.value = ''; render(); input.focus();
+    }
+    add.addEventListener('click', addValue);
+    input.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ',') { event.preventDefault(); addValue(); } });
+    render();
+  });
+});
+</script>
+{% endblock %}

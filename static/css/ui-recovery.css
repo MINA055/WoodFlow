@@ -1,0 +1,498 @@
+/* WoodFlow UI recovery layer
+   Loaded last to neutralise conflicting legacy overrides without changing features. */
+:root {
+  --wf-ui-ink: #20372d;
+  --wf-ui-muted: #728077;
+  --wf-ui-paper: #fffdf9;
+  --wf-ui-border: #e7dfd3;
+  --wf-ui-wood: #b78d63;
+  --wf-ui-soft: #f5efe6;
+  --wf-ui-danger: #99483d;
+}
+
+/* Keep the header calm and predictable at desktop, tablet and mobile widths. */
+.site-header {
+  position: relative;
+  z-index: 120;
+  isolation: isolate;
+  overflow: visible;
+}
+.site-header .nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 78px;
+  padding-block: 11px;
+  overflow: visible;
+}
+.site-header .brand {
+  flex: 0 0 auto;
+  min-width: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.site-header .main-nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.site-header .nav-links {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.site-header .nav-links > a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: .88rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.site-header .nav-links > a:hover {
+  background: rgba(255,255,255,.08);
+}
+.site-header .nav-utilities {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Account trigger: one stable pill, no clipped role text or stretched icons. */
+.site-header .wf-profile-menu {
+  position: relative;
+  z-index: 130;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+}
+.site-header .wf-profile-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  min-width: 148px;
+  max-width: 238px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 12px;
+  background: rgba(255,255,255,.07);
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease;
+}
+.site-header .wf-profile-menu > summary::-webkit-details-marker { display: none; }
+.site-header .wf-profile-menu > summary:hover,
+.site-header .wf-profile-menu[open] > summary {
+  background: rgba(255,255,255,.13);
+  border-color: rgba(255,255,255,.4);
+}
+.site-header .wf-profile-menu .nav-account-avatar {
+  display: grid;
+  flex: 0 0 35px;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  max-width: 35px;
+  min-height: 35px;
+  max-height: 35px;
+  margin: 0;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.site-header .wf-profile-menu .nav-account-avatar svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.site-header .wf-profile-menu .nav-account-identity {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 150px;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  line-height: 1.25;
+}
+.site-header .wf-profile-menu .nav-account-identity strong {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  color: #fff;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.site-header .wf-profile-menu .nav-account-identity small {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  color: #d0d9d1;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.site-header .wf-profile-menu .nav-account-chevron {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: #e4d1b8;
+  font-size: .9rem;
+  line-height: 1;
+  transition: transform .16s ease;
+}
+.site-header .wf-profile-menu[open] .nav-account-chevron { transform: rotate(180deg); }
+
+/* Profile dropdown: use a predictable icon/text grid and a single palette. */
+.site-header .wf-profile-dropdown {
+  display: block;
+  position: absolute;
+  z-index: 1400;
+  top: calc(100% + 9px);
+  right: 0;
+  left: auto;
+  width: 300px;
+  min-width: 260px;
+  max-width: min(320px, calc(100vw - 28px));
+  max-height: min(72vh, 540px);
+  margin: 0;
+  padding: 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--wf-ui-border);
+  border-radius: 15px;
+  background: var(--wf-ui-paper);
+  color: var(--wf-ui-ink);
+  box-shadow: 0 18px 44px rgba(16,29,21,.2);
+  direction: inherit;
+  text-align: start;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .9rem;
+  line-height: 1.55;
+  white-space: normal;
+  box-sizing: border-box;
+}
+.site-header .wf-profile-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 22px;
+  left: auto;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--wf-ui-border);
+  border-left: 1px solid var(--wf-ui-border);
+  background: var(--wf-ui-paper);
+  transform: rotate(45deg);
+}
+.site-header .wf-profile-dropdown .account-dropdown-label {
+  display: block;
+  margin: 2px 5px 5px;
+  color: #98734e;
+  font-family: inherit;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .045em;
+  line-height: 1.4;
+}
+.site-header .wf-profile-dropdown .account-dropdown-name {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 9px;
+  padding: 3px 5px 12px;
+  border-bottom: 1px solid var(--wf-ui-border);
+  color: var(--wf-ui-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.site-header .wf-profile-dropdown .account-dropdown-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  width: 100%;
+  min-height: 46px;
+  margin: 3px 0 0;
+  padding: 10px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #3e5145;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  box-sizing: border-box;
+}
+.site-header .wf-profile-dropdown .account-dropdown-link > span:first-child {
+  display: inline-flex;
+  flex: 0 0 23px;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  min-width: 23px;
+  max-width: 23px;
+  color: #9a7651;
+  line-height: 1;
+}
+.site-header .wf-profile-dropdown .account-dropdown-link > span:first-child svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  max-width: 19px;
+  max-height: 19px;
+}
+.site-header .wf-profile-dropdown .account-dropdown-link > span:nth-child(2) {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font-family: inherit;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.site-header .wf-profile-dropdown .account-dropdown-link:hover,
+.site-header .wf-profile-dropdown .account-dropdown-link:focus-visible {
+  background: #f2e9de;
+  color: #755638;
+  outline: none;
+}
+.site-header .wf-profile-dropdown .account-dropdown-link:focus-visible {
+  box-shadow: inset 0 0 0 2px #c7a681;
+}
+.site-header .wf-profile-dropdown .account-dropdown-logout {
+  margin: 9px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--wf-ui-border);
+}
+.site-header .wf-profile-dropdown .account-dropdown-logout button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #f8eeeb;
+  color: var(--wf-ui-danger);
+  font-family: inherit;
+  font-size: .87rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: start;
+  cursor: pointer;
+}
+.site-header .wf-profile-dropdown .account-dropdown-logout button:hover {
+  background: #f1dfda;
+}
+.site-header .wf-profile-dropdown .account-dropdown-logout button > span:first-child {
+  display: inline-flex;
+  flex: 0 0 23px;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  min-width: 23px;
+}
+.site-header .wf-profile-dropdown .account-dropdown-logout button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.site-header .wf-profile-dropdown .account-dropdown-logout button > span:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+html[dir="rtl"] .site-header .wf-profile-dropdown {
+  right: auto;
+  left: 0;
+  text-align: right;
+  font-family: Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] .site-header .wf-profile-dropdown::before {
+  right: auto;
+  left: 22px;
+}
+html[dir="rtl"] .site-header .wf-profile-dropdown .account-dropdown-name,
+html[dir="rtl"] .site-header .wf-profile-dropdown .account-dropdown-label,
+html[dir="rtl"] .site-header .wf-profile-dropdown .account-dropdown-link,
+html[dir="rtl"] .site-header .wf-profile-dropdown .account-dropdown-logout button {
+  text-align: right;
+}
+html[dir="rtl"] .site-header .wf-profile-dropdown .account-dropdown-name {
+  direction: ltr;
+  text-align: right;
+}
+html[dir="rtl"] .site-header .wf-profile-dropdown .account-dropdown-link > span:nth-child(2) {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+/* Language control remains compact and never inherits generic form-button sizing. */
+.site-header .language-switcher {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 42px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  background: rgba(255,255,255,.07);
+  white-space: nowrap;
+}
+.site-header .language-switcher .language-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 33px;
+  margin: 0;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #edf1ed;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.site-header .language-switcher .language-button:hover { background: rgba(255,255,255,.12); }
+.site-header .language-switcher .language-button.active {
+  background: #e6c8a9;
+  color: #20372d;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.site-header .language-switcher .language-divider {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: rgba(255,255,255,.25);
+}
+
+/* Do not allow legacy global strong/button/anchor rules to distort the menu. */
+.site-header .wf-profile-dropdown strong,
+.site-header .wf-profile-dropdown small,
+.site-header .wf-profile-dropdown span,
+.site-header .wf-profile-dropdown a,
+.site-header .wf-profile-dropdown button {
+  letter-spacing: normal;
+  text-transform: none;
+}
+.site-header .wf-profile-dropdown a { color: inherit; }
+.site-header .wf-profile-dropdown .account-dropdown-link,
+.site-header .wf-profile-dropdown .account-dropdown-link span,
+.site-header .wf-profile-dropdown .account-dropdown-logout button span {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Keep page content below the dropdown and preserve internal-page back links only. */
+.wf-global-page-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 20px;
+  padding: 8px 14px;
+  border: 1px solid var(--wf-ui-border);
+  border-radius: 999px;
+  background: var(--wf-ui-paper);
+  color: #42564a;
+  font-size: .8rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.wf-global-page-back:hover { background: var(--wf-ui-soft); border-color: #cfb38f; }
+
+@media (max-width: 1180px) {
+  .site-header .nav-wrap { flex-wrap: wrap; row-gap: 9px; }
+  .site-header .main-nav {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px 12px;
+  }
+  .site-header .nav-links { flex: 1 1 100%; justify-content: flex-start; }
+  .site-header .nav-utilities { flex: 1 1 100%; justify-content: flex-start; }
+}
+@media (max-width: 680px) {
+  .site-header .nav-wrap { align-items: stretch; gap: 10px; padding-block: 12px; }
+  .site-header .brand { align-self: flex-start; }
+  .site-header .main-nav { flex-direction: column; align-items: stretch; gap: 9px; }
+  .site-header .nav-links { justify-content: flex-start; gap: 5px 7px; }
+  .site-header .nav-links > a { min-height: 36px; padding: 7px 8px; font-size: .82rem; }
+  .site-header .nav-utilities { align-items: center; justify-content: space-between; gap: 8px; }
+  .site-header .wf-profile-menu > summary { min-width: 138px; max-width: min(235px, calc(100vw - 150px)); }
+  .site-header .wf-profile-menu .nav-account-identity { max-width: 118px; }
+  .site-header .wf-profile-dropdown { width: min(300px, calc(100vw - 24px)); min-width: min(260px, calc(100vw - 24px)); max-width: calc(100vw - 24px); }
+}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Customer Support Queue | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">WOODFLOW · SERVICE DESK</span><h1>Customer support queue</h1><p>New requests appear here. Claim an unassigned ticket before handling it, add private notes, and escalate to the manager if needed.</p></div></section>
+<section class="section container"><div class="support-ticket-list">
+  {% for ticket in tickets %}<article class="support-ticket-card"><div><div class="support-ticket-top"><span class="support-status status-{{ ticket.status }}">{{ ticket.get_status_display }}</span><strong>{{ ticket.ticket_number }} · {{ ticket.subject }}</strong></div><p>{{ ticket.customer_name }} · {{ ticket.phone }}{% if ticket.email %} · {{ ticket.email }}{% endif %}</p><small>Created {{ ticket.created_at|date:'Y-m-d H:i' }} · Assigned to {{ ticket.assigned_to|default:'Nobody yet' }}</small><p>{{ ticket.description|truncatechars:210 }}</p></div><div class="support-ticket-actions"><a class="button button-outline-dark" href="{% url 'support_ticket_detail' ticket.pk %}">Open request →</a>{% if not ticket.assigned_to or ticket.assigned_to_id == user.pk %}<form method="post" action="{% url 'support_claim_ticket' ticket.pk %}">{% csrf_token %}<button class="button button-dark" type="submit">{% if ticket.assigned_to_id == user.pk %}Keep assigned to me{% else %}Take ownership{% endif %}</button></form>{% endif %}</div></article>{% empty %}<div class="profile-empty">There are no open support requests assigned to you or waiting to be claimed.</div>{% endfor %}
+</div></section>
+{% endblock %}

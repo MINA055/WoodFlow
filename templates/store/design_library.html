@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Furniture Inspiration | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">WOODFLOW · INSPIRATION</span><h1>Explore furniture inspiration</h1><p>Explore visual styles and furniture ideas that can help shape your space. Reference photos are inspiration; the factory confirms feasibility, materials and final pricing.</p></div></section>
+<section class="section container">
+  <form method="get" class="library-filter form-panel">
+    <div class="form-field"><label for="library-q">Search inspiration</label><input class="form-control" id="library-q" name="q" value="{{ query }}" placeholder="Wardrobe, oak, modern…"></div>
+    <div class="form-field"><label for="library-category">Furniture category</label><select class="form-control" id="library-category" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.pk }}" {% if active_category == category.pk|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div>
+    <button class="button button-dark" type="submit">Search ideas</button>
+  </form>
+  <div class="design-library-grid">
+    {% for item in images %}
+      <article class="library-image-card">
+        <div class="library-image-frame"><img src="{{ item.display_image_url }}" alt="{{ item.display_title }}" loading="lazy"></div>
+        <div class="library-image-content"><h3>{{ item.display_title }}</h3>{% if item.category %}<span class="library-chip">{{ item.category.name }}</span>{% endif %}{% if item.product_type %}<span class="library-chip">{{ item.product_type }}</span>{% endif %}{% if item.style %}<span class="library-chip">{{ item.style }}</span>{% endif %}{% if item.display_description %}<p>{{ item.display_description }}</p>{% endif %}{% if item.color_tags %}<small><strong>Colors:</strong> {{ item.color_tags }}</small>{% endif %}{% if item.material_tags %}<small><strong>Materials:</strong> {{ item.material_tags }}</small>{% endif %}</div>
+      </article>
+    {% empty %}<div class="profile-empty"><h2>No images found yet</h2><p>New inspiration ideas will appear here as the collection grows.</p></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

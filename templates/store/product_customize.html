@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Customise {{ product.name }} | WoodFlow{% endblock %}
+{% block content %}
+<section class="wf-page-intro"><div class="container"><span class="wf-kicker" data-language-en="YOUR PRODUCT OPTIONS" data-language-ar="اختيارات المنتج">YOUR PRODUCT OPTIONS</span><h1 data-language-en="Make this piece yours." data-language-ar="خصص القطعة على ذوقك.">Make this piece yours.</h1><p data-language-en="Choose the product details and exactly one size option. You can review everything in your basket before checkout." data-language-ar="اختار تفاصيل المنتج وحدد طريقة مقاس واحدة فقط. تقدر تراجع كل حاجة في السلة قبل إتمام الطلب.">Choose the product details and exactly one size option. You can review everything in your basket before checkout.</p></div></section>
+<section class="section container wf-customize-layout">
+  <aside class="wf-customize-product">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% elif product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<div class="product-placeholder"><span>WF</span></div>{% endif %}<span class="eyebrow">{{ product.category.name }}</span><h2>{{ product.name }}</h2><strong>EGP {{ product.price|floatformat:0 }}</strong><a href="{% url 'product_detail' product.slug %}" class="wf-text-button" data-language-en="Back to product details" data-language-ar="العودة لتفاصيل المنتج">Back to product details</a></aside>
+  <form method="post" class="form-panel wf-customize-form" data-validation-form>{% csrf_token %}<h2 data-language-en="Choose your options" data-language-ar="اختار المواصفات">Choose your options</h2>
+    <div class="wf-buy-fields">
+      <div class="form-field"><label for="quantity" data-language-en="Quantity" data-language-ar="الكمية">Quantity</label><input class="form-control" type="number" id="quantity" name="quantity" min="1" max="50" value="1" required></div>
+      {% if product_styles %}<div class="form-field"><label for="requested_style" data-language-en="Style *" data-language-ar="الستايل *">Style *</label><select class="form-control" id="requested_style" name="requested_style" required><option value="" selected disabled data-language-en="Choose a style" data-language-ar="اختر الستايل">Choose a style</option>{% for style in product_styles %}<option value="{{ style }}">{{ style }}</option>{% endfor %}</select></div>{% endif %}
+      {% if product_colors %}<div class="form-field"><label for="requested_color" data-language-en="Colour *" data-language-ar="اللون *">Colour *</label><select class="form-control" id="requested_color" name="requested_color" required><option value="" selected disabled data-language-en="Choose a colour" data-language-ar="اختر اللون">Choose a colour</option>{% for colour in product_colors %}<option value="{{ colour }}">{{ colour }}</option>{% endfor %}</select></div>{% endif %}
+      {% if product_materials %}<div class="form-field"><label for="requested_wood_type" data-language-en="Material *" data-language-ar="الخامة *">Material *</label><select class="form-control" id="requested_wood_type" name="requested_wood_type" required><option value="" selected disabled data-language-en="Choose a material" data-language-ar="اختر الخامة">Choose a material</option>{% for material in product_materials %}<option value="{{ material }}">{{ material }}</option>{% endfor %}</select></div>{% endif %}
+    </div>
+    <div class="wf-size-choice-block">
+      <h3 data-language-en="Choose one size option *" data-language-ar="اختار طريقة مقاس واحدة *">Choose one size option *</h3>
+      {% if product_sizes %}
+      <div class="wf-size-mode-switch" role="radiogroup" aria-label="Size option">
+        <label><input type="radio" name="dimension_mode" value="factory" checked><span data-language-en="Factory size" data-language-ar="مقاس المصنع">Factory size</span></label>
+        <label><input type="radio" name="dimension_mode" value="custom"><span data-language-en="Custom size" data-language-ar="مقاس خاص">Custom size</span></label>
+      </div>
+      <div class="form-field wf-size-mode-panel" data-size-panel="factory"><label for="requested_size" data-language-en="Available factory sizes *" data-language-ar="مقاسات المصنع المتاحة *">Available factory sizes *</label><select class="form-control" id="requested_size" name="requested_size" required><option value="" selected disabled data-language-en="Choose a factory size" data-language-ar="اختر مقاس المصنع">Choose a factory size</option>{% for size in product_sizes %}<option value="{{ size }}">{{ size }}</option>{% endfor %}</select></div>
+      <div class="wf-dimensions-fields wf-size-mode-panel" data-size-panel="custom" hidden><div class="form-field"><label for="length_cm" data-language-en="Length (cm) *" data-language-ar="الطول (سم) *">Length (cm) *</label><input class="form-control" type="number" id="length_cm" name="length_cm" min="1" max="1000" step="0.1" placeholder="Length" data-language-en-placeholder="Length" data-language-ar-placeholder="الطول"></div><div class="form-field"><label for="width_cm" data-language-en="Width (cm) *" data-language-ar="العرض (سم) *">Width (cm) *</label><input class="form-control" type="number" id="width_cm" name="width_cm" min="1" max="1000" step="0.1" placeholder="Width" data-language-en-placeholder="Width" data-language-ar-placeholder="العرض"></div></div>
+      {% else %}
+      <input type="hidden" name="dimension_mode" value="custom">
+      <p class="wf-field-note" data-language-en="The factory has not entered standard sizes for this product. Enter your required length and width." data-language-ar="المصنع لم يسجل مقاسات جاهزة للمنتج ده. اكتب الطول والعرض المطلوبين.">The factory has not entered standard sizes for this product. Enter your required length and width.</p>
+      <div class="wf-dimensions-fields" data-size-panel="custom"><div class="form-field"><label for="length_cm" data-language-en="Length (cm) *" data-language-ar="الطول (سم) *">Length (cm) *</label><input class="form-control" type="number" id="length_cm" name="length_cm" min="1" max="1000" step="0.1" placeholder="Length" data-language-en-placeholder="Length" data-language-ar-placeholder="الطول" required></div><div class="form-field"><label for="width_cm" data-language-en="Width (cm) *" data-language-ar="العرض (سم) *">Width (cm) *</label><input class="form-control" type="number" id="width_cm" name="width_cm" min="1" max="1000" step="0.1" placeholder="Width" data-language-en-placeholder="Width" data-language-ar-placeholder="العرض" required></div></div>
+      {% endif %}
+      <p class="wf-field-note" data-language-en="You must complete the selected size option. The system will never fill in a size for you." data-language-ar="لازم تكمل اختيار المقاس اللي حددته. النظام مش هيختار أو يفترض مقاس من نفسه.">You must complete the selected size option. The system will never fill in a size for you.</p>
+    </div>
+    <div class="form-field"><label for="customization_notes" data-language-en="Notes for the factory (optional)" data-language-ar="ملاحظات للمصنع (اختياري)">Notes for the factory (optional)</label><textarea class="form-control" id="customization_notes" name="customization_notes" rows="3" placeholder="Any detail the factory should know" data-language-en-placeholder="Any detail the factory should know" data-language-ar-placeholder="أي تفاصيل إضافية يحتاج المصنع معرفتها"></textarea></div>
+    <div class="wf-customize-actions"><button type="submit" class="wf-button wf-button-dark"><span data-language-en="Add to basket" data-language-ar="أضف إلى السلة">Add to basket</span><span>＋</span></button><button type="submit" name="buy_now" value="1" class="wf-button wf-button-light"><span data-language-en="Buy now" data-language-ar="اشترِ الآن">Buy now</span><span>↗</span></button></div><a href="{% url 'cart' %}" class="wf-text-button" data-language-en="Review basket" data-language-ar="مراجعة السلة">Review basket</a>
+  </form>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.querySelector('.wf-customize-form');
+  if (!form) return;
+  const radios = form.querySelectorAll('input[name="dimension_mode"][type="radio"]');
+  const panels = form.querySelectorAll('[data-size-panel]');
+  function syncSizeMode() {
+    const selected = form.querySelector('input[name="dimension_mode"][type="radio"]:checked');
+    const mode = selected ? selected.value : 'custom';
+    panels.forEach(panel => {
+      const active = panel.dataset.sizePanel === mode;
+      panel.hidden = !active;
+      panel.querySelectorAll('input, select').forEach(control => {
+        control.required = active;
+        if (!active) { control.value = ''; control.removeAttribute('aria-invalid'); }
+      });
+    });
+  }
+  radios.forEach(radio => radio.addEventListener('change', syncSizeMode));
+  syncSizeMode();
+});
+</script>
+{% endblock %}

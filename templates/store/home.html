@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}WoodFlow | Furniture made personal{% endblock %}
+{% block content %}
+<section class="wf-home-hero wf-home-hero-redesigned">
+  <div class="wf-home-hero-media" aria-hidden="true" style="background-image:url('{% static 'images/woodflow-hero-interior.webp' %}')"></div>
+  <div class="container wf-home-hero-inner">
+    <div class="wf-home-copy">
+      <span class="wf-kicker" data-language-en="{{ site_content.hero_kicker_en|default:'WOODFLOW · FURNITURE, MADE PERSONAL' }}" data-language-ar="{{ site_content.hero_kicker_ar|default:'وود فلو · أثاث على ذوقك' }}">{% if ui_language == 'ar' %}{{ site_content.hero_kicker_ar|default:'وود فلو · أثاث على ذوقك' }}{% else %}{{ site_content.hero_kicker_en|default:'WOODFLOW · FURNITURE, MADE PERSONAL' }}{% endif %}</span>
+      <h1><span data-language-en="{{ site_content.hero_heading_en|default:'Make room for' }}" data-language-ar="{{ site_content.hero_heading_ar|default:'سيب مساحة لـ' }}">{% if ui_language == 'ar' %}{{ site_content.hero_heading_ar|default:'سيب مساحة لـ' }}{% else %}{{ site_content.hero_heading_en|default:'Make room for' }}{% endif %}</span> <em data-language-en="{{ site_content.hero_emphasis_en|default:'better living.' }}" data-language-ar="{{ site_content.hero_emphasis_ar|default:'حياة أجمل.' }}">{% if ui_language == 'ar' %}{{ site_content.hero_emphasis_ar|default:'حياة أجمل.' }}{% else %}{{ site_content.hero_emphasis_en|default:'better living.' }}{% endif %}</em></h1>
+      <p data-language-en="{{ site_content.hero_body_en|default:'Furniture starts with the way you live. Explore the collection, choose the details that matter, and let the factory bring your idea to life.' }}" data-language-ar="{{ site_content.hero_body_ar|default:'الأثاث بيبدأ من طريقة حياتك. استكشف المجموعة، واختار التفاصيل اللي تهمك، وسيب المصنع يحوّل فكرتك لقطعة حقيقية.' }}">{% if ui_language == 'ar' %}{{ site_content.hero_body_ar|default:'الأثاث بيبدأ من طريقة حياتك. استكشف المجموعة، واختار التفاصيل اللي تهمك، وسيب المصنع يحوّل فكرتك لقطعة حقيقية.' }}{% else %}{{ site_content.hero_body_en|default:'Furniture starts with the way you live. Explore the collection, choose the details that matter, and let the factory bring your idea to life.' }}{% endif %}</p>
+      <div class="wf-hero-actions">
+        <a class="wf-button wf-button-light" href="{% url 'product_list' %}"><span data-language-en="Explore furniture" data-language-ar="استكشف الأثاث">Explore furniture</span><span>↗</span></a>
+        <a class="wf-text-button" href="{% url 'design_assistant' %}"><span data-language-en="Find your direction" data-language-ar="اكتشف ذوقك">Find your direction</span><span>→</span></a>
+      </div>
+      <div class="wf-hero-proof">
+        <span><b>01</b> <span data-language-en="Factory craftsmanship" data-language-ar="صناعة المصنع">Factory craftsmanship</span></span>
+        <span><b>02</b> <span data-language-en="Your choice of details" data-language-ar="تفاصيل على اختيارك">Your choice of details</span></span>
+        <span><b>03</b> <span data-language-en="One place to follow orders" data-language-ar="تابع طلباتك من مكان واحد">One place to follow orders</span></span>
+      </div>
+    </div>
+
+  </div>
+  <div class="container wf-hero-bottom"><span data-language-en="Furniture made for real life" data-language-ar="أثاث للحياة اليومية">Furniture made for real life</span><span data-language-en="Thoughtfully designed · Carefully made" data-language-ar="تصميم مدروس · تنفيذ بعناية">Thoughtfully designed · Carefully made</span></div>
+</section>
+<section class="wf-home-intro container">
+  <div><span class="wf-kicker" data-language-en="THE WOODFLOW APPROACH" data-language-ar="فلسفة وود فلو">THE WOODFLOW APPROACH</span><h2 data-language-en="A home is made of the details." data-language-ar="البيت بيتكوّن من التفاصيل.">A home is made of the details.</h2></div>
+  <p data-language-en="From the first measurement to the final finish, we keep your choices and the factory's craft connected in one straightforward experience." data-language-ar="من أول مقاس لآخر تشطيب، بنجمع اختياراتك وخبرة المصنع في تجربة واضحة وسهلة.">From the first measurement to the final finish, we keep your choices and the factory's craft connected in one straightforward experience.</p>
+</section>
+<section class="container wf-home-actions-section">
+  <a href="{% url 'product_list' %}" class="wf-home-action-card"><span>01</span><strong data-language-en="Explore the collection" data-language-ar="استكشف المجموعة">Explore the collection</strong><small data-language-en="Browse furniture made by the factory." data-language-ar="تصفح قطع الأثاث اللي بيصنعها المصنع.">Browse furniture made by the factory.</small><b>↗</b></a>
+  <a href="{% url 'design_assistant' %}" class="wf-home-action-card"><span>02</span><strong data-language-en="Discover your style" data-language-ar="اكتشف ذوقك">Discover your style</strong><small data-language-en="Answer a few questions and see relevant matches." data-language-ar="جاوب على كام سؤال وشوف الاختيارات المناسبة ليك.">Answer a few questions and see relevant matches.</small><b>↗</b></a>
+  <a href="{% url 'how_to_order' %}" class="wf-home-action-card"><span>03</span><strong data-language-en="How to order" data-language-ar="كيفية الطلب">How to order</strong><small data-language-en="Know what happens from basket to delivery." data-language-ar="اعرف خطوات الطلب من السلة لحد التوصيل.">Know what happens from basket to delivery.</small><b>↗</b></a>
+</section>
+{% endblock %}

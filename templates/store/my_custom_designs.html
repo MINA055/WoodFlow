@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}My Custom Designs | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">CUSTOM FURNITURE</span><h1>My custom design requests</h1><p>Follow each request from factory review to quotation. A custom item's price is only set after the factory reviews your chosen concept and specifications.</p></div></section>
+<section class="section container custom-request-list">
+  {% for item in custom_requests %}
+  <article class="custom-request-card">
+    <div class="custom-request-card-head"><div><span class="eyebrow">{{ item.request_number }}</span><h2>{{ item.category_label|default:'Custom furniture design' }}</h2><p class="muted">Sent {{ item.created_at|date:'d M Y, H:i' }}</p></div><span class="status-pill custom-quote-status status-{{ item.status }}">{{ item.get_status_display }}</span></div>
+    <div class="custom-request-card-body">
+      {% if item.selected_image %}<a href="{% url 'design_concept_image' pk=item.selected_image.pk %}" target="_blank" rel="noopener"><img class="custom-request-thumb" src="{% url 'design_concept_image' pk=item.selected_image.pk %}" alt="Selected custom design concept" loading="lazy"></a>{% elif item.design_request.generated_image %}<a href="{% url 'design_preview_image' pk=item.design_request.pk %}" target="_blank" rel="noopener"><img class="custom-request-thumb" src="{% url 'design_preview_image' pk=item.design_request.pk %}" alt="Custom design concept" loading="lazy"></a>{% endif %}
+      <div class="custom-request-details">
+        <p><strong>Style:</strong> {{ item.get_requested_style_display|default:item.requested_style|default:'Open to recommendation' }}</p>
+        <p><strong>Colour:</strong> {{ item.color_label }}</p>
+        <p><strong>Material:</strong> {{ item.requested_wood_type|default:'Factory recommendation requested' }}</p>
+        <p><strong>Dimensions:</strong> {{ item.dimensions|default:'To be discussed with the factory' }}</p>
+        {% if item.budget %}<p><strong>Your target budget:</strong> Up to EGP {{ item.budget }}</p>{% endif %}
+        <details><summary>View design brief</summary><p>{{ item.prompt|linebreaksbr }}</p></details>
+      </div>
+    </div>
+    <div class="custom-quote-box">
+      {% if item.status == 'quoted' or item.status == 'accepted' or item.status == 'declined' %}
+        {% if item.quoted_price %}<span class="custom-quote-label">Factory quote</span><strong class="custom-quote-price">EGP {{ item.quoted_price }}</strong>{% else %}<strong>Factory quote needs to be confirmed by the team.</strong>{% endif %}
+      {% else %}
+        <strong>Price pending factory review</strong><p class="muted">No final price is assigned yet. The factory will check feasibility, materials and dimensions first.</p>
+      {% endif %}
+      {% if item.factory_notes %}<div class="factory-quote-note"><strong>Factory note</strong><p>{{ item.factory_notes|linebreaksbr }}</p></div>{% endif %}
+      {% if item.can_customer_respond_to_quote %}
+      <div class="quote-response-actions"><form method="post">{% csrf_token %}<input type="hidden" name="request_id" value="{{ item.pk }}"><input type="hidden" name="action" value="accept_quote"><button type="submit" class="button button-dark">Accept quote</button></form><form method="post">{% csrf_token %}<input type="hidden" name="request_id" value="{{ item.pk }}"><input type="hidden" name="action" value="decline_quote"><button type="submit" class="button button-outline-dark">Decline</button></form></div>
+      {% elif item.status == 'accepted' %}<p class="status-confirmation">You accepted the quote. The factory will coordinate the next step.</p>{% endif %}
+    </div>
+  </article>
+  {% empty %}
+    <div class="empty-state custom-requests-empty"><h2>No custom requests yet</h2><p>Use “Discover your style” to explore original design ideas, then send a concept to the factory for a quote.</p><a class="button button-dark" href="{% url 'design_assistant' %}">Discover your style →</a></div>
+  {% endfor %}
+</section>
+{% endblock %}

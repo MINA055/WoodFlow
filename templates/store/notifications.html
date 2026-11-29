@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Notifications | WoodFlow{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">WOODFLOW · UPDATES</span><h1>Notifications</h1><p>Messages about support requests and other account updates.</p><form method="post">{% csrf_token %}<button class="button button-outline-dark" type="submit">Mark all as read</button></form></div></section>
+<section class="section container"><div class="notification-list">{% for item in notifications %}<article class="notification-card {% if not item.is_read %}notification-unread{% endif %}"><span class="notification-dot" aria-hidden="true"></span><div><strong>{{ item.title }}</strong><p>{{ item.message }}</p><small>{{ item.created_at|date:'Y-m-d H:i' }}</small></div>{% if item.url %}<a class="text-link" href="{{ item.url }}">Open →</a>{% endif %}</article>{% empty %}<div class="profile-empty">You have no notifications.</div>{% endfor %}</div></section>
+{% endblock %}
